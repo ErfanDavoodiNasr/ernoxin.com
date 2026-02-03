@@ -1,0 +1,476 @@
+const DEFAULT_LANG = "en";
+const LANG_KEY = "preferredLang";
+const INSTALL_KEY = "installPromptDismissed";
+let currentContent = null;
+let currentUi = null;
+let baseUi = null;
+
+const LANGS = [
+  { code: "en", name: "English", flag: "🇬🇧", dir: "ltr" },
+  { code: "fa", name: "فارسی", flag: "🇮🇷", dir: "rtl" },
+  { code: "ar", name: "العربية", flag: "🌙", dir: "rtl" },
+  { code: "ur", name: "اردو", flag: "🇵🇰", dir: "rtl" },
+  { code: "zh", name: "中文", flag: "🇨🇳", dir: "ltr" },
+  { code: "hi", name: "हिन्दी", flag: "🇮🇳", dir: "ltr" },
+  { code: "es", name: "Español", flag: "🇪🇸", dir: "ltr" },
+  { code: "fr", name: "Français", flag: "🇫🇷", dir: "ltr" },
+  { code: "pt", name: "Português", flag: "🇧🇷", dir: "ltr" },
+  { code: "ru", name: "Русский", flag: "🇷🇺", dir: "ltr" },
+  { code: "bn", name: "বাংলা", flag: "🇧🇩", dir: "ltr" }
+];
+
+const getLangFromQuery = () => {
+  const params = new URLSearchParams(window.location.search);
+  const lang = params.get("lang");
+  if (!lang) return null;
+  return LANGS.some((item) => item.code === lang) ? lang : null;
+};
+
+const getStoredLang = () => {
+  const stored = localStorage.getItem(LANG_KEY);
+  return stored && LANGS.some((item) => item.code === stored) ? stored : null;
+};
+
+const getLangMeta = (lang) => LANGS.find((item) => item.code === lang) || LANGS[0];
+
+const setHtmlLang = (lang) => {
+  const html = document.documentElement;
+  const meta = getLangMeta(lang);
+  html.lang = meta.code;
+  html.dir = meta.dir;
+};
+
+const fetchJson = async (path) => {
+  const response = await fetch(path, { cache: "no-cache" });
+  if (!response.ok) throw new Error(`Failed to load ${path}`);
+  return response.json();
+};
+
+const fetchUiStrings = async (lang) => {
+  return fetchJson(`data/${lang}.json`);
+};
+
+const resolveKey = (obj, key) => {
+  return key.split(".").reduce((acc, part) => (acc ? acc[part] : null), obj);
+};
+
+const escapeHtml = (value) => {
+  if (value === null || value === undefined) return "";
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/\"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+};
+
+const isTodo = (value) => {
+  if (value === null || value === undefined) return true;
+  const trimmed = String(value).trim();
+  if (!trimmed) return true;
+  const normalized = trimmed.toLowerCase();
+  return normalized === "todo" || normalized === "tbd" || normalized === "n/a";
+};
+
+const isValidUrl = (value) => {
+  if (isTodo(value)) return false;
+  try {
+    const url = new URL(String(value));
+    return url.protocol === "http:" || url.protocol === "https:";
+  } catch (error) {
+    return false;
+  }
+};
+
+const normalizeSocialUrl = (value, id) => {
+  if (isTodo(value)) return "";
+  const trimmed = String(value).trim();
+  if (!trimmed) return "";
+  if (id === "telegram" && trimmed.startsWith("@")) {
+    return `https://t.me/${trimmed.slice(1)}`;
+  }
+  return trimmed;
+};
+
+const ICONS = {
+  github:
+    '<svg viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M335 499c-13 0-16-6-16-12l1-70c0-24-8-40-18-48 57-6 117-28 117-126 0-28-10-51-26-69 3-6 11-32-3-67 0 0-21-7-70 26-42-12-86-12-128 0-49-33-70-26-70-26-14 35-6 61-3 67-16 18-26 41-26 69 0 98 59 120 116 126-7 7-14 18-16 35-15 6-52 17-74-22 0 0-14-24-40-26 0 0-25 0-1 16 0 0 16 7 28 37 0 0 15 50 86 34l1 44c0 6-3 12-16 12-14 0-12 17-12 17H347s2-17-12-17Z"/></svg>',
+  linkedin:
+    '<svg viewBox="0 0 512 512" aria-hidden="true" focusable="false"><circle cx="142" cy="138" r="37"/><path d="M244 194v198M142 194v198" stroke="currentColor" stroke-width="66" stroke-linecap="round"/><path d="M276 282c0-20 13-40 36-40 24 0 33 18 33 45v105h66V279c0-61-32-89-76-89-34 0-51 19-59 32" fill="currentColor"/></svg>',
+  telegram:
+    '<svg viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M291 220q6-4 8-1t-3 8c-31 32-54 50-67 65q-9 10 5 20l62 42c25 17 33 3 36-14q17-91 24-151c2-15-3-23-22-17q-27 8-194 81c-21 8-17 17-5 21s21 7 33 10 20 4 34-5M257 64a192 192 0 11-2 0"/></svg>'
+};
+
+const setMeta = (ui) => {
+  if (!ui || !ui.meta) return;
+  if (ui.meta.title) document.title = ui.meta.title;
+  if (ui.meta.description) {
+    const meta = document.querySelector("meta[name='description']");
+    if (meta) meta.setAttribute("content", ui.meta.description);
+  }
+};
+
+const applyTranslations = (ui) => {
+  document.querySelectorAll("[data-i18n]").forEach((node) => {
+    const key = node.getAttribute("data-i18n");
+    const value = resolveKey(ui, key);
+    if (value) {
+      node.textContent = value;
+      return;
+    }
+    const fallback = baseUi ? resolveKey(baseUi, key) : null;
+    if (fallback) node.textContent = fallback;
+  });
+};
+
+const applyContent = (content) => {
+  document.querySelectorAll("[data-content]").forEach((node) => {
+    const key = node.getAttribute("data-content");
+    const value = resolveKey(content, key);
+    if (!value) return;
+    node.textContent = value;
+    if (node.tagName === "A") {
+      if (key.endsWith("email")) node.setAttribute("href", `mailto:${value}`);
+      if (key.endsWith("phone")) node.setAttribute("href", `tel:${value.replace(/\s+/g, "")}`);
+    }
+  });
+};
+
+const renderSkills = (content) => {
+  const container = document.querySelector("[data-skills]");
+  if (!container || !content.skills) return;
+  container.innerHTML = content.skills
+    .map((group) => {
+      const items = group.items.map((item) => `<li>${escapeHtml(item)}</li>`).join("");
+      return `
+        <article class="card">
+          <h3>${escapeHtml(group.title)}</h3>
+          <ul>${items}</ul>
+        </article>
+      `;
+    })
+    .join("");
+};
+
+const renderProjects = (content) => {
+  const container = document.querySelector("[data-projects]");
+  if (!container || !content.projects) return;
+  container.innerHTML = content.projects
+    .map((project) => {
+      const tools = project.tools.map((tool) => `<span class="chip">${escapeHtml(tool)}</span>`).join("");
+      const projectUrl = isValidUrl(project.github) ? project.github : "";
+      const title = projectUrl
+        ? `<a href="${projectUrl}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(project.title)}">${escapeHtml(project.title)}</a>`
+        : escapeHtml(project.title);
+      return `
+        <article class="card">
+          <h3>${title}</h3>
+          <p>${escapeHtml(project.description)}</p>
+          <div class="socials">${tools}</div>
+        </article>
+      `;
+    })
+    .join("");
+};
+
+const renderEducation = (content) => {
+  const container = document.querySelector("[data-education]");
+  if (!container || !content.education) return;
+  container.innerHTML = content.education
+    .map(
+      (item) => `
+      <article class="timeline-item">
+        <h3>${escapeHtml(item.school)}</h3>
+        <p>${escapeHtml(item.degree)}</p>
+        <span class="timeline-meta">${escapeHtml(item.period)}</span>
+      </article>
+    `
+    )
+    .join("");
+};
+
+const renderTraining = (content) => {
+  const container = document.querySelector("[data-training]");
+  if (!container || !content.training) return;
+  container.innerHTML = content.training
+    .map((item) => {
+      const certUrl = item.certificate && isValidUrl(item.certificate.url) ? item.certificate.url : "";
+      const title = certUrl
+        ? `<a href="${certUrl}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(item.title)}">${escapeHtml(item.title)}</a>`
+        : escapeHtml(item.title);
+      return `
+      <article class="timeline-item">
+        <h3>${title}</h3>
+        <p>${escapeHtml(item.details)}</p>
+        <span class="timeline-meta">${escapeHtml(item.period)}</span>
+      </article>
+    `;
+    })
+    .join("");
+};
+
+const renderLanguage = (content) => {
+  const container = document.querySelector("[data-language]");
+  if (!container || !content.language) return;
+  container.innerHTML = content.language
+    .map(
+      (item) => `
+      <article class="card">
+        <h3>${escapeHtml(item.name)}</h3>
+        <p>${escapeHtml(item.level)}</p>
+      </article>
+    `
+    )
+    .join("");
+};
+
+const renderSocialLinks = (content) => {
+  const containers = document.querySelectorAll("[data-socials], [data-footer-socials]");
+  if (!content.socials || !containers.length) return;
+
+  const items = content.socials
+    .map((item) => {
+      const normalized = normalizeSocialUrl(item.url, item.id);
+      if (!isValidUrl(normalized)) return "";
+      const icon = ICONS[item.id] || "";
+      if (!icon) return "";
+      const label = escapeHtml(item.label || item.id);
+      return `
+        <a class="social-link" href="${normalized}" target="_blank" rel="noopener noreferrer" aria-label="${label}">
+          ${icon}
+          <span class="sr-only">${label}</span>
+        </a>
+      `;
+    })
+    .filter(Boolean)
+    .join("");
+
+  containers.forEach((container) => {
+    container.innerHTML = items ? `<div class="social-links">${items}</div>` : "";
+  });
+};
+
+const updateLangLabel = (lang) => {
+  const current = getLangMeta(lang);
+  document.querySelectorAll("[data-lang-current]").forEach((node) => {
+    node.textContent = `${current.name} ${current.flag}`;
+  });
+};
+
+const buildLanguageMenu = (lang) => {
+  const menu = document.querySelector("[data-lang-menu]");
+  if (!menu) return;
+  menu.classList.remove("is-open");
+  menu.innerHTML = LANGS.map(
+    (item) => `
+    <button type="button" class="lang-option" data-lang-option="${item.code}">
+      <span class="lang-option-name">${item.name}</span>
+      <span class="lang-option-flag" aria-hidden="true">${item.flag}</span>
+    </button>
+  `
+  ).join("");
+  menu.querySelectorAll("[data-lang-option]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      await setLanguage(btn.getAttribute("data-lang-option"));
+      closeLangMenu();
+    });
+  });
+  updateLangLabel(lang);
+};
+
+const updateLangSwitcherLabel = (ui) => {
+  const toggle = document.querySelector("[data-lang-toggle]");
+  if (!toggle) return;
+  const label = resolveKey(ui, "langSwitcher.label") || (baseUi ? resolveKey(baseUi, "langSwitcher.label") : "");
+  if (label) toggle.setAttribute("aria-label", label);
+};
+
+const closeLangMenu = () => {
+  const menu = document.querySelector("[data-lang-menu]");
+  const toggle = document.querySelector("[data-lang-toggle]");
+  if (!menu || !toggle) return;
+  menu.classList.remove("is-open");
+  toggle.setAttribute("aria-expanded", "false");
+};
+
+const toggleLangMenu = () => {
+  const menu = document.querySelector("[data-lang-menu]");
+  const toggle = document.querySelector("[data-lang-toggle]");
+  if (!menu || !toggle) return;
+  const isOpen = menu.classList.toggle("is-open");
+  toggle.setAttribute("aria-expanded", String(isOpen));
+};
+
+const loadLanguage = async (lang) => {
+  setHtmlLang(lang);
+  if (!baseUi) baseUi = await fetchUiStrings("en");
+  let ui = null;
+  try {
+    ui = await fetchUiStrings(lang);
+  } catch (error) {
+    ui = baseUi;
+  }
+  currentUi = ui;
+  setMeta(ui);
+  applyTranslations(ui);
+  updateLangSwitcherLabel(ui);
+
+  const contentLang = lang === "fa" ? "fa" : "en";
+  const content = await fetchJson(`data/content-${contentLang}.json`);
+  currentContent = content;
+  applyContent(content);
+  renderSkills(content);
+  renderProjects(content);
+  renderEducation(content);
+  renderTraining(content);
+  renderLanguage(content);
+  renderSocialLinks(content);
+  buildLanguageMenu(lang);
+};
+
+const setLanguage = async (lang) => {
+  localStorage.setItem(LANG_KEY, lang);
+  await loadLanguage(lang);
+};
+
+const initServiceWorker = () => {
+  if (!("serviceWorker" in navigator)) return;
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js").catch(() => {});
+  });
+};
+
+const initInstallPrompt = () => {
+  const banner = document.querySelector("[data-install]");
+  const installBtn = document.querySelector("[data-install-btn]");
+  const dismissBtn = document.querySelector("[data-install-dismiss]");
+  if (!banner || !installBtn || !dismissBtn) return;
+
+  let deferredPrompt = null;
+  const dismissed = localStorage.getItem(INSTALL_KEY) === "true";
+  if (dismissed) return;
+
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    deferredPrompt = event;
+    banner.hidden = false;
+  });
+
+  installBtn.addEventListener("click", async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    banner.hidden = true;
+  });
+
+  dismissBtn.addEventListener("click", () => {
+    banner.hidden = true;
+    localStorage.setItem(INSTALL_KEY, "true");
+  });
+};
+
+const initPdfLazyLoad = () => {
+  const container = document.querySelector("[data-pdf-container]");
+  const placeholder = document.querySelector("[data-pdf-placeholder]");
+  const loadBtn = document.querySelector("[data-pdf-load]");
+  if (!container || !placeholder || !loadBtn) return;
+
+  let loaded = false;
+  const loadPdf = () => {
+    if (loaded) return;
+    loaded = true;
+    const object = document.createElement("object");
+    object.setAttribute("data", "assets/resume.pdf");
+    object.setAttribute("type", "application/pdf");
+    object.setAttribute("width", "100%");
+    object.setAttribute("height", "820");
+    object.setAttribute("aria-label", "Resume PDF");
+    object.innerHTML = `
+      <div class="resume-fallback">
+        <p data-i18n="resume.fallback">Your browser does not support embedded PDFs. Please use the buttons above.</p>
+        <a class="btn primary" href="assets/resume.pdf" download data-i18n="resume.download">Download PDF</a>
+        <a class="btn ghost" href="assets/resume.pdf" target="_blank" rel="noopener" data-i18n="resume.open">Open in new tab</a>
+      </div>
+    `;
+    container.innerHTML = "";
+    container.appendChild(object);
+    if (currentContent) {
+      applyTranslations(currentContent);
+    }
+  };
+
+  loadBtn.addEventListener("click", loadPdf);
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            loadPdf();
+            observer.disconnect();
+          }
+        });
+      },
+      { rootMargin: "200px" }
+    );
+    observer.observe(container);
+  }
+};
+
+const initNav = () => {
+  const toggle = document.querySelector("[data-nav-toggle]");
+  const menu = document.querySelector("[data-nav-menu]");
+  if (!toggle || !menu) return;
+
+  const closeMenu = () => {
+    menu.classList.remove("is-open");
+    toggle.setAttribute("aria-expanded", "false");
+  };
+
+  toggle.addEventListener("click", () => {
+    const isOpen = menu.classList.toggle("is-open");
+    toggle.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!menu.classList.contains("is-open")) return;
+    if (menu.contains(event.target) || toggle.contains(event.target)) return;
+    closeMenu();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeMenu();
+  });
+
+  menu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", closeMenu);
+  });
+};
+
+const initLangToggle = () => {
+  const toggle = document.querySelector("[data-lang-toggle]");
+  if (!toggle) return;
+  toggle.addEventListener("click", () => toggleLangMenu());
+  document.addEventListener("click", (event) => {
+    const menu = document.querySelector("[data-lang-menu]");
+    if (!menu || menu.hidden) return;
+    if (menu.contains(event.target) || toggle.contains(event.target)) return;
+    closeLangMenu();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeLangMenu();
+  });
+};
+
+const init = async () => {
+  initServiceWorker();
+  initNav();
+  initLangToggle();
+  initInstallPrompt();
+  initPdfLazyLoad();
+  const initialLang = getLangFromQuery() || getStoredLang() || DEFAULT_LANG;
+  await setLanguage(initialLang);
+};
+
+init();
