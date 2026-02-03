@@ -1,0 +1,59 @@
+{
+  "meta": {
+    "title": "Erfan Davoodi Nasr | 作品集",
+    "description": "Erfan Davoodi Nasr 的个人作品集与简历。"
+  },
+  "nav": {
+    "menu": "菜单",
+    "about": "关于",
+    "skills": "技能",
+    "projects": "项目",
+    "education": "教育",
+    "training": "培训",
+    "language": "语言"
+  },
+  "about": {
+    "eyebrow": "简介",
+    "locationLabel": "地点",
+    "emailLabel": "邮箱",
+    "phoneLabel": "电话",
+    "birthLabel": "出生",
+    "maritalLabel": "婚姻状况",
+    "militaryLabel": "兵役",
+    "ctaView": "查看简历",
+    "ctaDownload": "下载简历",
+    "ctaContact": "联系"
+  },
+  "skills": {
+    "title": "技能",
+    "subtitle": "核心能力与工具。"
+  },
+  "projects": { "title": "项目" },
+  "education": { "title": "教育" },
+  "training": { "title": "培训与工作坊" },
+  "language": { "title": "语言" },
+  "resume": {
+    "title": "简历",
+    "subtitle": "查看或下载 PDF 版本。",
+    "download": "下载 PDF",
+    "open": "在新标签页打开",
+    "back": "返回首页",
+    "loading": "正在加载预览…",
+    "load": "加载预览",
+    "fallback": "您的浏览器不支持内嵌 PDF，请使用上方按钮。"
+  },
+  "footer": {
+    "title": "联系",
+    "subtitle": "让我们一起做出可靠的成果。",
+    "email": "邮箱",
+    "phone": "电话",
+    "location": "地点",
+    "copyright": "© 2026 Erfan Davoodi Nasr. 保留所有权利。"
+  },
+  "install": {
+    "text": "安装此应用以便快速访问。",
+    "button": "安装应用",
+    "dismiss": "暂不"
+  },
+  "langSwitcher": { "label": "语言" }
+}

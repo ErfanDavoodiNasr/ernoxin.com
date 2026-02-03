@@ -1,0 +1,59 @@
+{
+  "meta": {
+    "title": "Erfan Davoodi Nasr | Портфолио",
+    "description": "Личное портфолио и резюме Erfan Davoodi Nasr."
+  },
+  "nav": {
+    "menu": "Меню",
+    "about": "Обо мне",
+    "skills": "Навыки",
+    "projects": "Проекты",
+    "education": "Образование",
+    "training": "Курсы",
+    "language": "Язык"
+  },
+  "about": {
+    "eyebrow": "Профиль",
+    "locationLabel": "Локация",
+    "emailLabel": "Email",
+    "phoneLabel": "Телефон",
+    "birthLabel": "Год рождения",
+    "maritalLabel": "Семейное положение",
+    "militaryLabel": "Военная служба",
+    "ctaView": "Посмотреть резюме",
+    "ctaDownload": "Скачать резюме",
+    "ctaContact": "Контакты"
+  },
+  "skills": {
+    "title": "Навыки",
+    "subtitle": "Ключевые компетенции и инструменты."
+  },
+  "projects": { "title": "Проекты" },
+  "education": { "title": "Образование" },
+  "training": { "title": "Курсы и воркшопы" },
+  "language": { "title": "Язык" },
+  "resume": {
+    "title": "Резюме",
+    "subtitle": "Посмотрите или скачайте PDF-версию.",
+    "download": "Скачать PDF",
+    "open": "Открыть в новой вкладке",
+    "back": "Назад на главную",
+    "loading": "Загрузка предпросмотра…",
+    "load": "Загрузить предпросмотр",
+    "fallback": "Ваш браузер не поддерживает встроенные PDF. Используйте кнопки выше."
+  },
+  "footer": {
+    "title": "Контакты",
+    "subtitle": "Давайте сделаем что-то надежное вместе.",
+    "email": "Email",
+    "phone": "Телефон",
+    "location": "Локация",
+    "copyright": "© 2026 Erfan Davoodi Nasr. Все права защищены."
+  },
+  "install": {
+    "text": "Установите это приложение для быстрого доступа.",
+    "button": "Установить приложение",
+    "dismiss": "Позже"
+  },
+  "langSwitcher": { "label": "Язык" }
+}

@@ -1,0 +1,59 @@
+{
+  "meta": {
+    "title": "Erfan Davoodi Nasr | Portfolio",
+    "description": "Portfolio et CV personnels de Erfan Davoodi Nasr."
+  },
+  "nav": {
+    "menu": "Menu",
+    "about": "À propos",
+    "skills": "Compétences",
+    "projects": "Projets",
+    "education": "Formation",
+    "training": "Ateliers",
+    "language": "Langue"
+  },
+  "about": {
+    "eyebrow": "Profil",
+    "locationLabel": "Localisation",
+    "emailLabel": "E-mail",
+    "phoneLabel": "Téléphone",
+    "birthLabel": "Naissance",
+    "maritalLabel": "État civil",
+    "militaryLabel": "Service militaire",
+    "ctaView": "Voir le CV",
+    "ctaDownload": "Télécharger le CV",
+    "ctaContact": "Contact"
+  },
+  "skills": {
+    "title": "Compétences",
+    "subtitle": "Compétences clés et outils."
+  },
+  "projects": { "title": "Projets" },
+  "education": { "title": "Formation" },
+  "training": { "title": "Formations et ateliers" },
+  "language": { "title": "Langue" },
+  "resume": {
+    "title": "CV",
+    "subtitle": "Consultez ou téléchargez la version PDF.",
+    "download": "Télécharger le PDF",
+    "open": "Ouvrir dans un nouvel onglet",
+    "back": "Retour à l'accueil",
+    "loading": "Chargement de l'aperçu…",
+    "load": "Charger l'aperçu",
+    "fallback": "Votre navigateur ne prend pas en charge les PDF intégrés. Utilisez les boutons ci-dessus."
+  },
+  "footer": {
+    "title": "Contact",
+    "subtitle": "Construisons quelque chose de fiable ensemble.",
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "location": "Localisation",
+    "copyright": "© 2026 Erfan Davoodi Nasr. Tous droits réservés."
+  },
+  "install": {
+    "text": "Installez cette application pour un accès rapide.",
+    "button": "Installer l'application",
+    "dismiss": "Plus tard"
+  },
+  "langSwitcher": { "label": "Langue" }
+}

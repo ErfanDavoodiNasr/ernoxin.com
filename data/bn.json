@@ -1,0 +1,59 @@
+{
+  "meta": {
+    "title": "Erfan Davoodi Nasr | পোর্টফোলিও",
+    "description": "Erfan Davoodi Nasr-এর ব্যক্তিগত পোর্টফোলিও এবং রেজিউমে।"
+  },
+  "nav": {
+    "menu": "মেনু",
+    "about": "পরিচিতি",
+    "skills": "দক্ষতা",
+    "projects": "প্রকল্প",
+    "education": "শিক্ষা",
+    "training": "প্রশিক্ষণ",
+    "language": "ভাষা"
+  },
+  "about": {
+    "eyebrow": "প্রোফাইল",
+    "locationLabel": "অবস্থান",
+    "emailLabel": "ইমেইল",
+    "phoneLabel": "ফোন",
+    "birthLabel": "জন্ম",
+    "maritalLabel": "বৈবাহিক অবস্থা",
+    "militaryLabel": "সামরিক সেবা",
+    "ctaView": "রেজিউমে দেখুন",
+    "ctaDownload": "রেজিউমে ডাউনলোড",
+    "ctaContact": "যোগাযোগ"
+  },
+  "skills": {
+    "title": "দক্ষতা",
+    "subtitle": "মূল দক্ষতা ও টুলস।"
+  },
+  "projects": { "title": "প্রকল্প" },
+  "education": { "title": "শিক্ষা" },
+  "training": { "title": "প্রশিক্ষণ ও কর্মশালা" },
+  "language": { "title": "ভাষা" },
+  "resume": {
+    "title": "রেজিউমে",
+    "subtitle": "PDF সংস্করণ দেখুন বা ডাউনলোড করুন।",
+    "download": "PDF ডাউনলোড",
+    "open": "নতুন ট্যাবে খুলুন",
+    "back": "হোমে ফিরুন",
+    "loading": "প্রীভিউ লোড হচ্ছে…",
+    "load": "প্রীভিউ লোড করুন",
+    "fallback": "আপনার ব্রাউজার এমবেডেড PDF সমর্থন করে না। উপরের বোতাম ব্যবহার করুন।"
+  },
+  "footer": {
+    "title": "যোগাযোগ",
+    "subtitle": "চলুন নির্ভরযোগ্য কিছু তৈরি করি।",
+    "email": "ইমেইল",
+    "phone": "ফোন",
+    "location": "অবস্থান",
+    "copyright": "© 2026 Erfan Davoodi Nasr. সর্বস্বত্ব সংরক্ষিত।"
+  },
+  "install": {
+    "text": "দ্রুত অ্যাক্সেসের জন্য অ্যাপ ইনস্টল করুন।",
+    "button": "অ্যাপ ইনস্টল",
+    "dismiss": "পরে"
+  },
+  "langSwitcher": { "label": "ভাষা" }
+}

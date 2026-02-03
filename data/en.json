@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "title": "Erfan Davoodi Nasr | Portfolio",
+    "description": "Personal portfolio and resume of Erfan Davoodi Nasr."
+  },
+  "nav": {
+    "menu": "Menu",
+    "about": "About",
+    "skills": "Skills",
+    "projects": "Projects",
+    "education": "Education",
+    "training": "Training",
+    "language": "Language"
+  },
+  "about": {
+    "eyebrow": "Profile",
+    "locationLabel": "Location",
+    "emailLabel": "Email",
+    "phoneLabel": "Phone",
+    "birthLabel": "Birth",
+    "maritalLabel": "Marital Status",
+    "militaryLabel": "Military Service",
+    "ctaView": "View Resume",
+    "ctaDownload": "Download Resume",
+    "ctaContact": "Contact"
+  },
+  "skills": {
+    "title": "Skills",
+    "subtitle": "Core competencies and tools."
+  },
+  "projects": {
+    "title": "Projects"
+  },
+  "education": {
+    "title": "Education"
+  },
+  "training": {
+    "title": "Training & Workshops"
+  },
+  "language": {
+    "title": "Language"
+  },
+  "resume": {
+    "title": "Resume",
+    "subtitle": "Download or view the PDF version.",
+    "download": "Download PDF",
+    "open": "Open in new tab",
+    "back": "Back to Home",
+    "loading": "Loading resume preview…",
+    "load": "Load preview",
+    "fallback": "Your browser does not support embedded PDFs. Please use the buttons above."
+  },
+  "footer": {
+    "title": "Contact",
+    "subtitle": "Let’s build something reliable together.",
+    "email": "Email",
+    "phone": "Phone",
+    "location": "Location",
+    "copyright": "© 2026 Erfan Davoodi Nasr. All rights reserved."
+  },
+  "install": {
+    "text": "Install this app for quick access.",
+    "button": "Install App",
+    "dismiss": "Not now"
+  },
+  "langSwitcher": {
+    "label": "Language"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "meta": {
+    "title": "Erfan Davoodi Nasr | पोर्टफोलियो",
+    "description": "Erfan Davoodi Nasr का व्यक्तिगत पोर्टफोलियो और रिज़्यूमे।"
+  },
+  "nav": {
+    "menu": "मेनू",
+    "about": "परिचय",
+    "skills": "कौशल",
+    "projects": "प्रोजेक्ट्स",
+    "education": "शिक्षा",
+    "training": "प्रशिक्षण",
+    "language": "भाषा"
+  },
+  "about": {
+    "eyebrow": "प्रोफ़ाइल",
+    "locationLabel": "स्थान",
+    "emailLabel": "ईमेल",
+    "phoneLabel": "फ़ोन",
+    "birthLabel": "जन्म",
+    "maritalLabel": "वैवाहिक स्थिति",
+    "militaryLabel": "सैन्य सेवा",
+    "ctaView": "रिज़्यूमे देखें",
+    "ctaDownload": "रिज़्यूमे डाउनलोड करें",
+    "ctaContact": "संपर्क"
+  },
+  "skills": {
+    "title": "कौशल",
+    "subtitle": "मुख्य क्षमताएँ और टूल्स।"
+  },
+  "projects": { "title": "प्रोजेक्ट्स" },
+  "education": { "title": "शिक्षा" },
+  "training": { "title": "प्रशिक्षण और वर्कशॉप" },
+  "language": { "title": "भाषा" },
+  "resume": {
+    "title": "रिज़्यूमे",
+    "subtitle": "PDF संस्करण देखें या डाउनलोड करें।",
+    "download": "PDF डाउनलोड करें",
+    "open": "नई टैब में खोलें",
+    "back": "होम पर लौटें",
+    "loading": "प्रीव्यू लोड हो रहा है…",
+    "load": "प्रीव्यू लोड करें",
+    "fallback": "आपका ब्राउज़र एम्बेडेड PDF सपोर्ट नहीं करता। ऊपर दिए गए बटन का उपयोग करें।"
+  },
+  "footer": {
+    "title": "संपर्क",
+    "subtitle": "आइए मिलकर कुछ भरोसेमंद बनाएं।",
+    "email": "ईमेल",
+    "phone": "फ़ोन",
+    "location": "स्थान",
+    "copyright": "© 2026 Erfan Davoodi Nasr. सर्वाधिकार सुरक्षित।"
+  },
+  "install": {
+    "text": "त्वरित पहुँच के लिए ऐप इंस्टॉल करें।",
+    "button": "ऐप इंस्टॉल करें",
+    "dismiss": "बाद में"
+  },
+  "langSwitcher": { "label": "भाषा" }
+}

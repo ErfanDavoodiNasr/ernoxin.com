@@ -1,0 +1,59 @@
+{
+  "meta": {
+    "title": "عرفان داوودی نصر | پورٹ فولیو",
+    "description": "عرفان داوودی نصر کی ذاتی ویب سائٹ اور ریزیومے۔"
+  },
+  "nav": {
+    "menu": "مینو",
+    "about": "تعارف",
+    "skills": "مہارتیں",
+    "projects": "منصوبے",
+    "education": "تعلیم",
+    "training": "ٹریننگ",
+    "language": "زبان"
+  },
+  "about": {
+    "eyebrow": "پروفائل",
+    "locationLabel": "مقام",
+    "emailLabel": "ای میل",
+    "phoneLabel": "فون",
+    "birthLabel": "پیدائش",
+    "maritalLabel": "ازدواجی حیثیت",
+    "militaryLabel": "فوجی خدمت",
+    "ctaView": "ریزیومے دیکھیں",
+    "ctaDownload": "ریزیومے ڈاؤن لوڈ",
+    "ctaContact": "رابطہ"
+  },
+  "skills": {
+    "title": "مہارتیں",
+    "subtitle": "اہم مہارتیں اور ٹولز۔"
+  },
+  "projects": { "title": "منصوبے" },
+  "education": { "title": "تعلیم" },
+  "training": { "title": "ٹریننگ اور ورکشاپس" },
+  "language": { "title": "زبان" },
+  "resume": {
+    "title": "ریزیومے",
+    "subtitle": "PDF ورژن دیکھیں یا ڈاؤن لوڈ کریں۔",
+    "download": "PDF ڈاؤن لوڈ",
+    "open": "نئی ٹیب میں کھولیں",
+    "back": "ہوم پر واپس",
+    "loading": "پری ویو لوڈ ہو رہا ہے…",
+    "load": "پری ویو لوڈ کریں",
+    "fallback": "آپ کا براؤزر ایمبیڈڈ PDF کو سپورٹ نہیں کرتا۔ اوپر والے بٹن استعمال کریں۔"
+  },
+  "footer": {
+    "title": "رابطہ",
+    "subtitle": "آئیے مل کر قابلِ اعتماد چیز بنائیں۔",
+    "email": "ای میل",
+    "phone": "فون",
+    "location": "مقام",
+    "copyright": "© 2026 عرفان داوودی نصر۔ جملہ حقوق محفوظ ہیں۔"
+  },
+  "install": {
+    "text": "تیز رسائی کے لیے ایپ انسٹال کریں۔",
+    "button": "ایپ انسٹال کریں",
+    "dismiss": "بعد میں"
+  },
+  "langSwitcher": { "label": "زبان" }
+}
