@@ -1,0 +1,131 @@
+{
+  "brand": "عرفان داوودی‌نصر",
+  "about": {
+    "name": "عرفان داوودی‌نصر",
+    "summary": "توسعه‌دهنده متمرکز بر بک‌اند با علاقه به معماری تمیز، سیستم‌های امن و تجربه‌های مدرن وب.",
+    "location": "ایران، تهران",
+    "email": "davoodinasr.erfan@gmail.com",
+    "phone": "0911-490-5929",
+    "birth": "2005",
+    "marital": "مجرد",
+    "military": "معافیت پزشکی"
+  },
+  "skills": [
+    {
+      "title": "زبان‌های برنامه‌نویسی",
+      "items": ["Java (SE, EE)"]
+    },
+    {
+      "title": "Java SE",
+      "items": [
+        "OOP",
+        "Exceptions",
+        "Collections",
+        "Generics",
+        "IO",
+        "Threads",
+        "Stream API",
+        "Lambda Expressions",
+        "Functional Programming",
+        "Optional",
+        "JDBC",
+        "JUnit",
+        "Maven",
+        "HTTP Client"
+      ]
+    },
+    {
+      "title": "Java EE",
+      "items": [
+        "Servlet",
+        "Spring (Core, Boot, Data JPA, MVC, Security, AOP)",
+        "JSP",
+        "JSTL",
+        "Hibernate",
+        "JPA",
+        "Gson",
+        "ObjectMapper"
+      ]
+    },
+    {
+      "title": "پایگاه داده",
+      "items": ["PostgreSQL", "Entity Relationship Diagrams", "Relational Databases"]
+    },
+    {
+      "title": "توسعه وب",
+      "items": ["HTML", "CSS", "JavaScript", "Bootstrap", "Fetch API"]
+    },
+    {
+      "title": "الگوهای طراحی",
+      "items": [
+        "Repository",
+        "Factory Method",
+        "Abstract Factory",
+        "Builder",
+        "Decorator",
+        "Singleton",
+        "Strategy"
+      ]
+    },
+    {
+      "title": "سایر مهارت‌ها",
+      "items": ["Docker", "Hibernate Validator"]
+    }
+  ],
+  "projects": [
+    {
+      "title": "سامانه آزمون آنلاین",
+      "description": "سیستمی برای ایجاد و مدیریت آزمون‌های آنلاین با ویژگی‌های امنیتی.",
+      "tools": ["Java", "Spring Boot"],
+      "github": "https://github.com/ErfanDavoodiNasr/quiz"
+    }
+  ],
+  "education": [
+    {
+      "school": "دانشگاه آزاد اسلامی کرج",
+      "degree": "کارشناسی علوم کامپیوتر",
+      "period": "1402 - اکنون"
+    }
+  ],
+  "training": [
+    {
+      "title": "مکتب شریف — بوت‌کمپ جاوا و اسپرینگ",
+      "details": "بیش از 400 ساعت",
+      "period": "1403 – اکنون"
+    },
+    {
+      "title": "CS50: Python Programming",
+      "details": "دوره هاروارد درباره مبانی پایتون.",
+      "period": "1402",
+      "certificate": {
+        "label": "مشاهده گواهی",
+        "url": "https://certificates.cs50.io/560e261f-2bce-40a0-a7bf-88a9acdc6ea1.pdf?size=letter"
+      }
+    },
+    {
+      "title": "CS50: C Programming",
+      "details": "دوره هاروارد درباره الگوریتم‌ها و زبان C.",
+      "period": "1402",
+      "certificate": {
+        "label": "مشاهده گواهی",
+        "url": "https://certificates.cs50.io/5fb29b5e-086f-445c-928f-98ec0310d7fa.pdf?size=letter"
+      }
+    }
+  ],
+  "language": [
+    {
+      "name": "انگلیسی",
+      "level": "سطح B1"
+    }
+  ],
+  "socials": [
+    { "id": "github", "label": "گیت‌هاب", "url": "https://github.com/ErfanDavoodiNasr" },
+    { "id": "linkedin", "label": "لینکدین", "url": "https://www.linkedin.com/in/erfandavoodinasr/" },
+    { "id": "telegram", "label": "تلگرام", "url": "https://t.me/davoodinasr" }
+  ],
+  "footer": {
+    "email": "davoodinasr.erfan@gmail.com",
+    "phone": "0911-490-5929",
+    "location": "ایران، تهران"
+  }
+}
