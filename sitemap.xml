@@ -6,4 +6,10 @@
   <url>
     <loc>resume.html</loc>
   </url>
+  <url>
+    <loc>offline.html</loc>
+  </url>
+  <url>
+    <loc>404.html</loc>
+  </url>
 </urlset>
