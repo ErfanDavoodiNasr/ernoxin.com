@@ -2,20 +2,126 @@
 <html lang="en" dir="ltr">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="You are offline." />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="You are offline. Check your connection and try again." />
     <title>Offline | Erfan Davoodi Nasr</title>
+
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+
+    <link rel="canonical" href="offline.html" />
+    <link rel="alternate" hreflang="en" href="offline.html?lang=en" />
+    <link rel="alternate" hreflang="fa" href="offline.html?lang=fa" />
+    <link rel="alternate" hreflang="ar" href="offline.html?lang=ar" />
+    <link rel="alternate" hreflang="ur" href="offline.html?lang=ur" />
+    <link rel="alternate" hreflang="zh" href="offline.html?lang=zh" />
+    <link rel="alternate" hreflang="hi" href="offline.html?lang=hi" />
+    <link rel="alternate" hreflang="es" href="offline.html?lang=es" />
+    <link rel="alternate" hreflang="fr" href="offline.html?lang=fr" />
+    <link rel="alternate" hreflang="pt" href="offline.html?lang=pt" />
+    <link rel="alternate" hreflang="ru" href="offline.html?lang=ru" />
+    <link rel="alternate" hreflang="bn" href="offline.html?lang=bn" />
+    <link rel="alternate" hreflang="x-default" href="offline.html" />
+    <meta name="author" content="Erfan Davoodi Nasr" />
+    <meta name="robots" content="noindex, follow" />
+    <meta property="og:title" content="Offline | Erfan Davoodi Nasr" />
+    <meta property="og:description" content="You are offline. Check your connection and try again." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="offline.html" />
+    <meta property="og:image" content="assets/profile.jpg" />
+    <meta property="og:image:alt" content="Portrait of Erfan Davoodi Nasr" />
+    <meta property="og:site_name" content="Erfan Davoodi Nasr" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="fa_IR" />
+    <meta property="og:locale:alternate" content="ar_AR" />
+    <meta property="og:locale:alternate" content="ur_PK" />
+    <meta property="og:locale:alternate" content="zh_CN" />
+    <meta property="og:locale:alternate" content="hi_IN" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:locale:alternate" content="pt_BR" />
+    <meta property="og:locale:alternate" content="ru_RU" />
+    <meta property="og:locale:alternate" content="bn_BD" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Offline | Erfan Davoodi Nasr" />
+    <meta name="twitter:description" content="You are offline. Check your connection and try again." />
+    <meta name="twitter:image" content="assets/profile.jpg" />
+    <meta name="twitter:image:alt" content="Portrait of Erfan Davoodi Nasr" />
+    <meta name="twitter:url" content="offline.html" />
+    <link rel="preload" href="fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#1f3d2b" />
     <link rel="stylesheet" href="css/styles.css" />
+    <script src="js/main.js" defer></script>
   </head>
-  <body>
-    <main class="section">
+  <body data-page="offline">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <a class="brand" href="index.html" data-content="brand">Erfan Davoodi Nasr</a>
+
+        <nav class="site-nav" aria-label="Primary">
+          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-menu" data-nav-toggle>
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+            <span class="sr-only" data-i18n="nav.menu">Menu</span>
+          </button>
+
+          <ul class="nav-list" id="primary-menu" data-nav-menu>
+            <li><a href="index.html#about" data-i18n="nav.about">About</a></li>
+            <li><a href="index.html#skills" data-i18n="nav.skills">Skills</a></li>
+            <li><a href="index.html#projects" data-i18n="nav.projects">Projects</a></li>
+            <li><a href="index.html#education" data-i18n="nav.education">Education</a></li>
+            <li><a href="index.html#training" data-i18n="nav.training">Training</a></li>
+            <li><a href="index.html#language" data-i18n="nav.language">Language</a></li>
+            <li class="nav-lang">
+              <button class="lang-toggle" type="button" data-lang-toggle aria-expanded="false" aria-controls="lang-menu">
+                <span class="lang-label" data-lang-current>English</span>
+              </button>
+              <div class="lang-menu" id="lang-menu" data-lang-menu hidden></div>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <div class="update-toast" data-update-toast hidden role="status" aria-live="polite">
+      <span>An update is available.</span>
+      <button class="btn primary" type="button" data-update-btn>Update</button>
+    </div>
+
+    <main id="main" class="page-center">
       <div class="container">
-        <div class="card">
-          <h1>You're offline</h1>
-          <p>Please check your connection. You can still view cached pages.</p>
-          <a class="btn primary" href="index.html">Go to Home</a>
+        <div class="card stack">
+          <p class="eyebrow muted">Offline</p>
+          <h1 data-i18n="offline.title">You're offline</h1>
+          <p class="muted" data-i18n="offline.message">Please check your connection. You can still view cached pages.</p>
+          <div class="hero-actions">
+            <button class="btn primary" type="button" data-retry data-i18n="offline.retry">Try again</button>
+            <a class="btn ghost" href="index.html" data-i18n="offline.home">Go to Home</a>
+          </div>
         </div>
       </div>
     </main>
+
+    <footer class="site-footer" id="footer">
+      <div class="container footer-grid">
+        <div>
+          <h3 data-i18n="footer.title">Contact</h3>
+          <p data-i18n="footer.subtitle">Let’s build something reliable together.</p>
+        </div>
+        <div class="footer-links">
+          <a href="mailto:davoodinasr.erfan@gmail.com" data-content="footer.email">davoodinasr.erfan@gmail.com</a>
+          <a href="tel:+989114905929" data-content="footer.phone">0911 490 5929</a>
+          <span data-content="footer.location">Iran, Tehran</span>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span data-i18n="footer.copyright">© 2026 Erfan Davoodi Nasr. All rights reserved.</span>
+      </div>
+    </footer>
   </body>
 </html>

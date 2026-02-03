@@ -2,9 +2,14 @@
 <html lang="en" dir="ltr">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content="Resume of Erfan Davoodi Nasr." />
     <title>Erfan Davoodi Nasr | Resume</title>
+
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
 
     <link rel="canonical" href="resume.html" />
     <link rel="alternate" hreflang="en" href="resume.html?lang=en" />
@@ -18,13 +23,39 @@
     <link rel="alternate" hreflang="pt" href="resume.html?lang=pt" />
     <link rel="alternate" hreflang="ru" href="resume.html?lang=ru" />
     <link rel="alternate" hreflang="bn" href="resume.html?lang=bn" />
+    <link rel="alternate" hreflang="x-default" href="resume.html" />
+    <meta name="author" content="Erfan Davoodi Nasr" />
+    <meta property="og:title" content="Erfan Davoodi Nasr | Resume" />
+    <meta property="og:description" content="Resume of Erfan Davoodi Nasr." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="resume.html" />
+    <meta property="og:image" content="assets/profile.jpg" />
+    <meta property="og:image:alt" content="Portrait of Erfan Davoodi Nasr" />
+    <meta property="og:site_name" content="Erfan Davoodi Nasr" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="fa_IR" />
+    <meta property="og:locale:alternate" content="ar_AR" />
+    <meta property="og:locale:alternate" content="ur_PK" />
+    <meta property="og:locale:alternate" content="zh_CN" />
+    <meta property="og:locale:alternate" content="hi_IN" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:locale:alternate" content="pt_BR" />
+    <meta property="og:locale:alternate" content="ru_RU" />
+    <meta property="og:locale:alternate" content="bn_BD" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Erfan Davoodi Nasr | Resume" />
+    <meta name="twitter:description" content="Resume of Erfan Davoodi Nasr." />
+    <meta name="twitter:image" content="assets/profile.jpg" />
+    <meta name="twitter:image:alt" content="Portrait of Erfan Davoodi Nasr" />
+    <meta name="twitter:url" content="resume.html" />
     <link rel="preload" href="fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="manifest" href="manifest.webmanifest" />
     <meta name="theme-color" content="#1f3d2b" />
     <link rel="stylesheet" href="css/styles.css" />
     <script src="js/main.js" defer></script>
   </head>
-  <body>
+  <body data-page="resume">
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header" id="top">
@@ -57,12 +88,16 @@
       </div>
     </header>
 
-    <div class="install-banner" data-install hidden>
+    <div class="install-banner" data-install hidden role="status" aria-live="polite">
       <span data-i18n="install.text">Install this app for quick access.</span>
       <div class="install-actions">
         <button class="btn primary" type="button" data-install-btn data-i18n="install.button">Install App</button>
         <button class="btn ghost" type="button" data-install-dismiss data-i18n="install.dismiss">Not now</button>
       </div>
+    </div>
+    <div class="update-toast" data-update-toast hidden role="status" aria-live="polite">
+      <span>An update is available.</span>
+      <button class="btn primary" type="button" data-update-btn>Update</button>
     </div>
 
     <script type="application/ld+json">
@@ -108,6 +143,39 @@
           "@type": "CreativeWork",
           "name": "Resume PDF",
           "url": "assets/resume.pdf"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Erfan Davoodi Nasr Portfolio",
+        "url": "index.html",
+        "inLanguage": "en"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Erfan Davoodi Nasr | Resume",
+        "url": "resume.html",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Erfan Davoodi Nasr Portfolio",
+          "url": "index.html"
+        },
+        "about": {
+          "@type": "Person",
+          "name": "Erfan Davoodi Nasr"
+        },
+        "mainEntity": {
+          "@type": "CreativeWork",
+          "name": "Resume",
+          "url": "assets/resume.pdf",
+          "genre": "Resume"
         }
       }
     </script>
