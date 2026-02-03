@@ -1,10 +1,12 @@
 {
   "name": "Erfan Davoodi Nasr Portfolio",
   "short_name": "Erfan Portfolio",
-  "start_url": "./index.html?source=pwa",
+  "start_url": "index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#f6f3ef",
   "theme_color": "#1f3d2b",
+  "categories": ["portfolio", "business", "productivity"],
   "icons": [
     {
       "src": "icons/icon-192.png",

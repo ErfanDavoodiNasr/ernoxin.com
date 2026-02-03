@@ -1,7 +1,14 @@
-const CACHE_VERSION = "resume-site-v2";
+const CACHE_VERSION = "app-cache-v3";
+const CORE_CACHE = `${CACHE_VERSION}-core`;
+const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
+const IMAGE_CACHE = `${CACHE_VERSION}-images`;
+const DATA_CACHE = `${CACHE_VERSION}-data`;
+
 const CORE_ASSETS = [
   "./index.html",
   "./resume.html",
+  "./offline.html",
+  "./404.html",
   "./css/styles.css",
   "./js/main.js",
   "./data/en.json",
@@ -20,7 +27,6 @@ const CORE_ASSETS = [
   "./fonts/Vazirmatn-Regular.woff2",
   "./assets/profile.jpg",
   "./assets/resume.pdf",
-  "./offline.html",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
@@ -32,10 +38,11 @@ const JSON_EXT = ".json";
 const PDF_EXT = ".pdf";
 const FONT_EXT = ".woff2";
 const IMAGE_EXTS = [".png", ".jpg", ".jpeg", ".webp", ".svg"];
+const IMAGE_CACHE_LIMIT = 40;
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_VERSION).then((cache) => cache.addAll(CORE_ASSETS))
+    caches.open(CORE_CACHE).then((cache) => cache.addAll(CORE_ASSETS))
   );
   self.skipWaiting();
 });
@@ -45,7 +52,7 @@ self.addEventListener("activate", (event) => {
     caches.keys().then((keys) =>
       Promise.all(
         keys
-          .filter((key) => key !== CACHE_VERSION)
+          .filter((key) => !key.startsWith(CACHE_VERSION))
           .map((key) => caches.delete(key))
       )
     )
@@ -53,21 +60,54 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "SKIP_WAITING") {
+    self.skipWaiting();
+  }
+});
+
 const isImageRequest = (url) => IMAGE_EXTS.some((ext) => url.pathname.endsWith(ext));
 
-const cacheFirst = async (request) => {
+const limitCache = async (cacheName, maxItems) => {
+  const cache = await caches.open(cacheName);
+  const keys = await cache.keys();
+  if (keys.length <= maxItems) return;
+  await cache.delete(keys[0]);
+  return limitCache(cacheName, maxItems);
+};
+
+const cacheFirst = async (request, cacheName = RUNTIME_CACHE, update = false) => {
   const cached = await caches.match(request);
-  if (cached) return cached;
+  if (cached) {
+    if (update) {
+      fetch(request)
+        .then((response) => {
+          if (response && response.ok) {
+            caches.open(cacheName).then((cache) => cache.put(request, response.clone()));
+          }
+        })
+        .catch(() => {});
+    }
+    return cached;
+  }
   const response = await fetch(request);
-  const cache = await caches.open(CACHE_VERSION);
-  cache.put(request, response.clone());
+  if (response && response.ok) {
+    const cache = await caches.open(cacheName);
+    cache.put(request, response.clone());
+  }
   return response;
 };
 
 const networkFirst = async (request) => {
   try {
     const response = await fetch(request);
-    const cache = await caches.open(CACHE_VERSION);
+    if (!response || !response.ok) {
+      if (response && response.status === 404) {
+        return caches.match("./404.html");
+      }
+      throw new Error("Network error");
+    }
+    const cache = await caches.open(RUNTIME_CACHE);
     cache.put(request, response.clone());
     return response;
   } catch (error) {
@@ -77,11 +117,13 @@ const networkFirst = async (request) => {
   }
 };
 
-const staleWhileRevalidate = async (request) => {
+const staleWhileRevalidate = async (request, cacheName = DATA_CACHE) => {
   const cached = await caches.match(request);
   const fetchPromise = fetch(request)
     .then((response) => {
-      caches.open(CACHE_VERSION).then((cache) => cache.put(request, response.clone()));
+      if (response && response.ok) {
+        caches.open(cacheName).then((cache) => cache.put(request, response.clone()));
+      }
       return response;
     })
     .catch(() => null);
@@ -100,21 +142,31 @@ self.addEventListener("fetch", (event) => {
   }
 
   if (url.pathname.endsWith(JSON_EXT)) {
-    event.respondWith(staleWhileRevalidate(request));
+    event.respondWith(staleWhileRevalidate(request, DATA_CACHE));
     return;
   }
 
   if (url.pathname.endsWith(PDF_EXT)) {
-    event.respondWith(cacheFirst(request));
+    event.respondWith(cacheFirst(request, RUNTIME_CACHE));
     return;
   }
 
-  if (url.pathname.endsWith(FONT_EXT) || isImageRequest(url)) {
-    event.respondWith(cacheFirst(request));
+  if (url.pathname.endsWith(FONT_EXT)) {
+    event.respondWith(cacheFirst(request, RUNTIME_CACHE, true));
+    return;
+  }
+
+  if (isImageRequest(url)) {
+    event.respondWith(
+      cacheFirst(request, IMAGE_CACHE, true).then((response) => {
+        limitCache(IMAGE_CACHE, IMAGE_CACHE_LIMIT);
+        return response;
+      })
+    );
     return;
   }
 
   if (url.pathname.endsWith(".css") || url.pathname.endsWith(".js")) {
-    event.respondWith(cacheFirst(request));
+    event.respondWith(cacheFirst(request, RUNTIME_CACHE, true));
   }
 });
