@@ -1,9 +1,24 @@
 const DEFAULT_LANG = "en";
 const LANG_KEY = "preferredLang";
-const INSTALL_KEY = "installPromptDismissed";
+const INSTALL_KEY = "installPromptDismissedAt";
+const INSTALL_TTL = 1000 * 60 * 60 * 24 * 7;
 let currentContent = null;
 let currentUi = null;
 let baseUi = null;
+let currentLang = null;
+const OG_LOCALES = {
+  en: "en_US",
+  fa: "fa_IR",
+  ar: "ar_AR",
+  ur: "ur_PK",
+  zh: "zh_CN",
+  hi: "hi_IN",
+  es: "es_ES",
+  fr: "fr_FR",
+  pt: "pt_BR",
+  ru: "ru_RU",
+  bn: "bn_BD"
+};
 
 const LANGS = [
   { code: "en", name: "English", flag: "🇬🇧", dir: "ltr" },
@@ -38,6 +53,58 @@ const setHtmlLang = (lang) => {
   const meta = getLangMeta(lang);
   html.lang = meta.code;
   html.dir = meta.dir;
+};
+
+const runIdle = (callback, timeout = 1500) => {
+  if ("requestIdleCallback" in window) {
+    window.requestIdleCallback(callback, { timeout });
+    return;
+  }
+  window.setTimeout(callback, 0);
+};
+
+const getCanonicalUrl = () => {
+  const url = new URL(window.location.href);
+  url.search = "";
+  url.hash = "";
+  return url.toString();
+};
+
+const updateCanonical = () => {
+  const canonical = document.querySelector("link[rel='canonical']");
+  if (canonical) canonical.setAttribute("href", getCanonicalUrl());
+};
+
+const updateHreflangLinks = () => {
+  const base = getCanonicalUrl();
+  document.querySelectorAll("link[rel='alternate'][hreflang]").forEach((link) => {
+    const lang = link.getAttribute("hreflang");
+    if (!lang) return;
+    if (lang === "x-default") {
+      link.setAttribute("href", base);
+      return;
+    }
+    const alt = new URL(base);
+    alt.searchParams.set("lang", lang);
+    link.setAttribute("href", alt.toString());
+  });
+};
+
+const updateMetaTag = (selector, value) => {
+  const node = document.querySelector(selector);
+  if (node && value) node.setAttribute("content", value);
+};
+
+const updateSocialMeta = (title, description, lang) => {
+  const canonical = document.querySelector("link[rel='canonical']");
+  const url = canonical ? canonical.getAttribute("href") : getCanonicalUrl();
+  updateMetaTag("meta[property='og:title']", title);
+  updateMetaTag("meta[property='og:description']", description);
+  updateMetaTag("meta[property='og:url']", url);
+  updateMetaTag("meta[property='og:locale']", OG_LOCALES[lang] || OG_LOCALES.en);
+  updateMetaTag("meta[name='twitter:title']", title);
+  updateMetaTag("meta[name='twitter:description']", description);
+  updateMetaTag("meta[name='twitter:url']", url);
 };
 
 const fetchJson = async (path) => {
@@ -102,12 +169,35 @@ const ICONS = {
 };
 
 const setMeta = (ui) => {
-  if (!ui || !ui.meta) return;
-  if (ui.meta.title) document.title = ui.meta.title;
-  if (ui.meta.description) {
-    const meta = document.querySelector("meta[name='description']");
-    if (meta) meta.setAttribute("content", ui.meta.description);
+  if (!ui) return;
+  const page = document.body ? document.body.dataset.page : null;
+  const pageKey = page === "404" ? "notFound" : page === "offline" ? "offline" : null;
+  const metaSource = pageKey && ui[pageKey] ? ui[pageKey] : ui.meta;
+  if (!metaSource) return;
+  let title = "";
+  let description = "";
+  if (pageKey) {
+    title = metaSource.metaTitle || "";
+    description = metaSource.metaDescription || "";
+  } else if (page === "resume") {
+    title = metaSource.resumeTitle || "";
+    description = metaSource.resumeDescription || "";
+  } else {
+    title = metaSource.title || "";
+    description = metaSource.description || "";
   }
+  if (!title && baseUi && baseUi.meta) {
+    title = page === "resume" ? baseUi.meta.resumeTitle : baseUi.meta.title;
+  }
+  if (!description && baseUi && baseUi.meta) {
+    description = page === "resume" ? baseUi.meta.resumeDescription : baseUi.meta.description;
+  }
+  if (title) document.title = title;
+  if (description) {
+    const meta = document.querySelector("meta[name='description']");
+    if (meta) meta.setAttribute("content", description);
+  }
+  updateSocialMeta(title, description, document.documentElement.lang || DEFAULT_LANG);
 };
 
 const applyTranslations = (ui) => {
@@ -303,6 +393,8 @@ const toggleLangMenu = () => {
 
 const loadLanguage = async (lang) => {
   setHtmlLang(lang);
+  updateCanonical();
+  updateHreflangLinks();
   if (!baseUi) baseUi = await fetchUiStrings("en");
   let ui = null;
   try {
@@ -316,27 +408,60 @@ const loadLanguage = async (lang) => {
   updateLangSwitcherLabel(ui);
 
   const contentLang = lang === "fa" ? "fa" : "en";
-  const content = await fetchJson(`data/content-${contentLang}.json`);
-  currentContent = content;
-  applyContent(content);
-  renderSkills(content);
-  renderProjects(content);
-  renderEducation(content);
-  renderTraining(content);
-  renderLanguage(content);
-  renderSocialLinks(content);
+  try {
+    const content = await fetchJson(`data/content-${contentLang}.json`);
+    currentContent = content;
+    applyContent(content);
+    renderSkills(content);
+    renderProjects(content);
+    renderEducation(content);
+    renderTraining(content);
+    renderLanguage(content);
+    renderSocialLinks(content);
+  } catch (error) {
+    currentContent = null;
+  }
   buildLanguageMenu(lang);
 };
 
 const setLanguage = async (lang) => {
+  if (currentLang === lang) return;
+  currentLang = lang;
   localStorage.setItem(LANG_KEY, lang);
   await loadLanguage(lang);
+};
+
+const showUpdateToast = (registration) => {
+  const toast = document.querySelector("[data-update-toast]");
+  const button = document.querySelector("[data-update-btn]");
+  if (!toast || !button || !registration || !registration.waiting) return;
+  toast.hidden = false;
+  button.addEventListener(
+    "click",
+    () => {
+      registration.waiting.postMessage({ type: "SKIP_WAITING" });
+    },
+    { once: true }
+  );
 };
 
 const initServiceWorker = () => {
   if (!("serviceWorker" in navigator)) return;
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js").catch(() => {});
+    navigator.serviceWorker.register("./service-worker.js").then((registration) => {
+      if (registration.waiting) {
+        showUpdateToast(registration);
+      }
+      registration.addEventListener("updatefound", () => {
+        const installing = registration.installing;
+        if (!installing) return;
+        installing.addEventListener("statechange", () => {
+          if (installing.state === "installed" && navigator.serviceWorker.controller) {
+            showUpdateToast(registration);
+          }
+        });
+      });
+    }).catch(() => {});
   });
 };
 
@@ -347,8 +472,8 @@ const initInstallPrompt = () => {
   if (!banner || !installBtn || !dismissBtn) return;
 
   let deferredPrompt = null;
-  const dismissed = localStorage.getItem(INSTALL_KEY) === "true";
-  if (dismissed) return;
+  const dismissedAt = Number(localStorage.getItem(INSTALL_KEY) || 0);
+  if (dismissedAt && Date.now() - dismissedAt < INSTALL_TTL) return;
 
   window.addEventListener("beforeinstallprompt", (event) => {
     event.preventDefault();
@@ -366,7 +491,7 @@ const initInstallPrompt = () => {
 
   dismissBtn.addEventListener("click", () => {
     banner.hidden = true;
-    localStorage.setItem(INSTALL_KEY, "true");
+    localStorage.setItem(INSTALL_KEY, String(Date.now()));
   });
 };
 
@@ -463,14 +588,40 @@ const initLangToggle = () => {
   });
 };
 
+const initUtilityActions = () => {
+  document.querySelectorAll("[data-back]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.location.href = "index.html";
+      }
+    });
+  });
+  document.querySelectorAll("[data-retry]").forEach((btn) => {
+    btn.addEventListener("click", () => window.location.reload());
+  });
+};
+
 const init = async () => {
-  initServiceWorker();
   initNav();
   initLangToggle();
-  initInstallPrompt();
-  initPdfLazyLoad();
+  initUtilityActions();
+  runIdle(initServiceWorker);
+  runIdle(initInstallPrompt);
+  runIdle(initPdfLazyLoad);
+  updateCanonical();
+  updateHreflangLinks();
   const initialLang = getLangFromQuery() || getStoredLang() || DEFAULT_LANG;
   await setLanguage(initialLang);
+  if ("serviceWorker" in navigator) {
+    let refreshing = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (refreshing) return;
+      refreshing = true;
+      window.location.reload();
+    });
+  }
 };
 
 init();
