@@ -1,7 +1,9 @@
 {
   "meta": {
     "title": "Erfan Davoodi Nasr | Portfolio",
-    "description": "Portfolio et CV personnels de Erfan Davoodi Nasr."
+    "description": "Portfolio et CV personnels de Erfan Davoodi Nasr.",
+    "resumeTitle": "Erfan Davoodi Nasr | CV",
+    "resumeDescription": "CV d’Erfan Davoodi Nasr."
   },
   "nav": {
     "menu": "Menu",
@@ -28,10 +30,18 @@
     "title": "Compétences",
     "subtitle": "Compétences clés et outils."
   },
-  "projects": { "title": "Projets" },
-  "education": { "title": "Formation" },
-  "training": { "title": "Formations et ateliers" },
-  "language": { "title": "Langue" },
+  "projects": {
+    "title": "Projets"
+  },
+  "education": {
+    "title": "Formation"
+  },
+  "training": {
+    "title": "Formations et ateliers"
+  },
+  "language": {
+    "title": "Langue"
+  },
   "resume": {
     "title": "CV",
     "subtitle": "Consultez ou téléchargez la version PDF.",
@@ -41,6 +51,23 @@
     "loading": "Chargement de l'aperçu…",
     "load": "Charger l'aperçu",
     "fallback": "Votre navigateur ne prend pas en charge les PDF intégrés. Utilisez les boutons ci-dessus."
+  },
+  "notFound": {
+    "metaTitle": "Page introuvable | Erfan Davoodi Nasr",
+    "metaDescription": "La page que vous recherchez est introuvable.",
+    "title": "Page introuvable",
+    "message": "Désolé, la page demandée est introuvable.",
+    "home": "Aller à l'accueil",
+    "back": "Retour",
+    "resume": "Voir le CV"
+  },
+  "offline": {
+    "metaTitle": "Hors ligne | Erfan Davoodi Nasr",
+    "metaDescription": "Vous êtes hors ligne. Vérifiez votre connexion et réessayez.",
+    "title": "Vous êtes hors ligne",
+    "message": "Veuillez vérifier votre connexion. Vous pouvez toujours voir les pages en cache.",
+    "retry": "Réessayer",
+    "home": "Aller à l'accueil"
   },
   "footer": {
     "title": "Contact",
@@ -55,5 +82,7 @@
     "button": "Installer l'application",
     "dismiss": "Plus tard"
   },
-  "langSwitcher": { "label": "Langue" }
+  "langSwitcher": {
+    "label": "Langue"
+  }
 }

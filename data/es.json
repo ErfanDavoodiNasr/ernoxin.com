@@ -1,7 +1,9 @@
 {
   "meta": {
     "title": "Erfan Davoodi Nasr | Portafolio",
-    "description": "Portafolio y currículum de Erfan Davoodi Nasr."
+    "description": "Portafolio y currículum de Erfan Davoodi Nasr.",
+    "resumeTitle": "Erfan Davoodi Nasr | Currículum",
+    "resumeDescription": "Currículum de Erfan Davoodi Nasr."
   },
   "nav": {
     "menu": "Menú",
@@ -28,10 +30,18 @@
     "title": "Habilidades",
     "subtitle": "Competencias clave y herramientas."
   },
-  "projects": { "title": "Proyectos" },
-  "education": { "title": "Educación" },
-  "training": { "title": "Cursos y talleres" },
-  "language": { "title": "Idioma" },
+  "projects": {
+    "title": "Proyectos"
+  },
+  "education": {
+    "title": "Educación"
+  },
+  "training": {
+    "title": "Cursos y talleres"
+  },
+  "language": {
+    "title": "Idioma"
+  },
   "resume": {
     "title": "Currículum",
     "subtitle": "Ver o descargar la versión PDF.",
@@ -41,6 +51,23 @@
     "loading": "Cargando vista previa…",
     "load": "Cargar vista previa",
     "fallback": "Tu navegador no admite PDF incrustados. Usa los botones de arriba."
+  },
+  "notFound": {
+    "metaTitle": "Página no encontrada | Erfan Davoodi Nasr",
+    "metaDescription": "La página que buscas no existe.",
+    "title": "Página no encontrada",
+    "message": "Lo sentimos, no se encontró la página solicitada.",
+    "home": "Ir al inicio",
+    "back": "Volver",
+    "resume": "Ver CV"
+  },
+  "offline": {
+    "metaTitle": "Sin conexión | Erfan Davoodi Nasr",
+    "metaDescription": "Estás sin conexión. Comprueba tu conexión y vuelve a intentarlo.",
+    "title": "Estás sin conexión",
+    "message": "Comprueba tu conexión. Aún puedes ver páginas en caché.",
+    "retry": "Reintentar",
+    "home": "Ir al inicio"
   },
   "footer": {
     "title": "Contacto",
@@ -55,5 +82,7 @@
     "button": "Instalar app",
     "dismiss": "Más tarde"
   },
-  "langSwitcher": { "label": "Idioma" }
+  "langSwitcher": {
+    "label": "Idioma"
+  }
 }

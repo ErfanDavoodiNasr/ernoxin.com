@@ -1,7 +1,9 @@
 {
   "meta": {
     "title": "Erfan Davoodi Nasr | Портфолио",
-    "description": "Личное портфолио и резюме Erfan Davoodi Nasr."
+    "description": "Личное портфолио и резюме Erfan Davoodi Nasr.",
+    "resumeTitle": "Erfan Davoodi Nasr | Резюме",
+    "resumeDescription": "Резюме Erfan Davoodi Nasr."
   },
   "nav": {
     "menu": "Меню",
@@ -28,10 +30,18 @@
     "title": "Навыки",
     "subtitle": "Ключевые компетенции и инструменты."
   },
-  "projects": { "title": "Проекты" },
-  "education": { "title": "Образование" },
-  "training": { "title": "Курсы и воркшопы" },
-  "language": { "title": "Язык" },
+  "projects": {
+    "title": "Проекты"
+  },
+  "education": {
+    "title": "Образование"
+  },
+  "training": {
+    "title": "Курсы и воркшопы"
+  },
+  "language": {
+    "title": "Язык"
+  },
   "resume": {
     "title": "Резюме",
     "subtitle": "Посмотрите или скачайте PDF-версию.",
@@ -41,6 +51,23 @@
     "loading": "Загрузка предпросмотра…",
     "load": "Загрузить предпросмотр",
     "fallback": "Ваш браузер не поддерживает встроенные PDF. Используйте кнопки выше."
+  },
+  "notFound": {
+    "metaTitle": "Страница не найдена | Erfan Davoodi Nasr",
+    "metaDescription": "Запрашиваемая страница не существует.",
+    "title": "Страница не найдена",
+    "message": "Извините, запрошенная страница не найдена.",
+    "home": "На главную",
+    "back": "Назад",
+    "resume": "Посмотреть резюме"
+  },
+  "offline": {
+    "metaTitle": "Нет подключения | Erfan Davoodi Nasr",
+    "metaDescription": "Вы офлайн. Проверьте соединение и попробуйте снова.",
+    "title": "Вы офлайн",
+    "message": "Проверьте подключение. Вы все еще можете просматривать кэшированные страницы.",
+    "retry": "Повторить",
+    "home": "На главную"
   },
   "footer": {
     "title": "Контакты",
@@ -55,5 +82,7 @@
     "button": "Установить приложение",
     "dismiss": "Позже"
   },
-  "langSwitcher": { "label": "Язык" }
+  "langSwitcher": {
+    "label": "Язык"
+  }
 }

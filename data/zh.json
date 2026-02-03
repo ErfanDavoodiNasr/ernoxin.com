@@ -1,7 +1,9 @@
 {
   "meta": {
     "title": "Erfan Davoodi Nasr | 作品集",
-    "description": "Erfan Davoodi Nasr 的个人作品集与简历。"
+    "description": "Erfan Davoodi Nasr 的个人作品集与简历。",
+    "resumeTitle": "Erfan Davoodi Nasr | 简历",
+    "resumeDescription": "Erfan Davoodi Nasr 的简历。"
   },
   "nav": {
     "menu": "菜单",
@@ -28,10 +30,18 @@
     "title": "技能",
     "subtitle": "核心能力与工具。"
   },
-  "projects": { "title": "项目" },
-  "education": { "title": "教育" },
-  "training": { "title": "培训与工作坊" },
-  "language": { "title": "语言" },
+  "projects": {
+    "title": "项目"
+  },
+  "education": {
+    "title": "教育"
+  },
+  "training": {
+    "title": "培训与工作坊"
+  },
+  "language": {
+    "title": "语言"
+  },
   "resume": {
     "title": "简历",
     "subtitle": "查看或下载 PDF 版本。",
@@ -41,6 +51,23 @@
     "loading": "正在加载预览…",
     "load": "加载预览",
     "fallback": "您的浏览器不支持内嵌 PDF，请使用上方按钮。"
+  },
+  "notFound": {
+    "metaTitle": "页面未找到 | Erfan Davoodi Nasr",
+    "metaDescription": "您要访问的页面不存在。",
+    "title": "页面未找到",
+    "message": "抱歉，未找到您请求的页面。",
+    "home": "返回首页",
+    "back": "返回",
+    "resume": "查看简历"
+  },
+  "offline": {
+    "metaTitle": "离线 | Erfan Davoodi Nasr",
+    "metaDescription": "您已离线，请检查网络后重试。",
+    "title": "您已离线",
+    "message": "请检查网络连接。仍可查看已缓存的页面。",
+    "retry": "重试",
+    "home": "返回首页"
   },
   "footer": {
     "title": "联系",
@@ -55,5 +82,7 @@
     "button": "安装应用",
     "dismiss": "暂不"
   },
-  "langSwitcher": { "label": "语言" }
+  "langSwitcher": {
+    "label": "语言"
+  }
 }

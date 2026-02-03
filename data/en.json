@@ -1,7 +1,9 @@
 {
   "meta": {
     "title": "Erfan Davoodi Nasr | Portfolio",
-    "description": "Personal portfolio and resume of Erfan Davoodi Nasr."
+    "description": "Personal portfolio and resume of Erfan Davoodi Nasr.",
+    "resumeTitle": "Erfan Davoodi Nasr | Resume",
+    "resumeDescription": "Resume of Erfan Davoodi Nasr."
   },
   "nav": {
     "menu": "Menu",
@@ -49,6 +51,23 @@
     "loading": "Loading resume preview…",
     "load": "Load preview",
     "fallback": "Your browser does not support embedded PDFs. Please use the buttons above."
+  },
+  "notFound": {
+    "metaTitle": "Page not found | Erfan Davoodi Nasr",
+    "metaDescription": "The page you are looking for does not exist.",
+    "title": "Page not found",
+    "message": "Sorry, the page you requested could not be found.",
+    "home": "Go Home",
+    "back": "Go Back",
+    "resume": "View Resume"
+  },
+  "offline": {
+    "metaTitle": "Offline | Erfan Davoodi Nasr",
+    "metaDescription": "You are offline. Check your connection and try again.",
+    "title": "You're offline",
+    "message": "Please check your connection. You can still view cached pages.",
+    "retry": "Try again",
+    "home": "Go to Home"
   },
   "footer": {
     "title": "Contact",

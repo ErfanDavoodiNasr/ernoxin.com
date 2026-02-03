@@ -1,7 +1,9 @@
 {
   "meta": {
     "title": "Erfan Davoodi Nasr | পোর্টফোলিও",
-    "description": "Erfan Davoodi Nasr-এর ব্যক্তিগত পোর্টফোলিও এবং রেজিউমে।"
+    "description": "Erfan Davoodi Nasr-এর ব্যক্তিগত পোর্টফোলিও এবং রেজিউমে।",
+    "resumeTitle": "Erfan Davoodi Nasr | জীবনবৃত্তান্ত",
+    "resumeDescription": "Erfan Davoodi Nasr-এর জীবনবৃত্তান্ত।"
   },
   "nav": {
     "menu": "মেনু",
@@ -28,10 +30,18 @@
     "title": "দক্ষতা",
     "subtitle": "মূল দক্ষতা ও টুলস।"
   },
-  "projects": { "title": "প্রকল্প" },
-  "education": { "title": "শিক্ষা" },
-  "training": { "title": "প্রশিক্ষণ ও কর্মশালা" },
-  "language": { "title": "ভাষা" },
+  "projects": {
+    "title": "প্রকল্প"
+  },
+  "education": {
+    "title": "শিক্ষা"
+  },
+  "training": {
+    "title": "প্রশিক্ষণ ও কর্মশালা"
+  },
+  "language": {
+    "title": "ভাষা"
+  },
   "resume": {
     "title": "রেজিউমে",
     "subtitle": "PDF সংস্করণ দেখুন বা ডাউনলোড করুন।",
@@ -41,6 +51,23 @@
     "loading": "প্রীভিউ লোড হচ্ছে…",
     "load": "প্রীভিউ লোড করুন",
     "fallback": "আপনার ব্রাউজার এমবেডেড PDF সমর্থন করে না। উপরের বোতাম ব্যবহার করুন।"
+  },
+  "notFound": {
+    "metaTitle": "পৃষ্ঠা পাওয়া যায়নি | Erfan Davoodi Nasr",
+    "metaDescription": "আপনি যে পৃষ্ঠাটি খুঁজছেন তা নেই।",
+    "title": "পৃষ্ঠা পাওয়া যায়নি",
+    "message": "দুঃখিত, অনুরোধ করা পৃষ্ঠাটি পাওয়া যায়নি।",
+    "home": "হোমে যান",
+    "back": "ফিরে যান",
+    "resume": "রেজিউমে দেখুন"
+  },
+  "offline": {
+    "metaTitle": "অফলাইন | Erfan Davoodi Nasr",
+    "metaDescription": "আপনি অফলাইন। সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।",
+    "title": "আপনি অফলাইন",
+    "message": "দয়া করে আপনার সংযোগ পরীক্ষা করুন। আপনি ক্যাশ করা পৃষ্ঠা এখনও দেখতে পারেন।",
+    "retry": "আবার চেষ্টা করুন",
+    "home": "হোমে যান"
   },
   "footer": {
     "title": "যোগাযোগ",
@@ -55,5 +82,7 @@
     "button": "অ্যাপ ইনস্টল",
     "dismiss": "পরে"
   },
-  "langSwitcher": { "label": "ভাষা" }
+  "langSwitcher": {
+    "label": "ভাষা"
+  }
 }

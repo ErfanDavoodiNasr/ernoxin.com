@@ -1,7 +1,9 @@
 {
   "meta": {
     "title": "Erfan Davoodi Nasr | पोर्टफोलियो",
-    "description": "Erfan Davoodi Nasr का व्यक्तिगत पोर्टफोलियो और रिज़्यूमे।"
+    "description": "Erfan Davoodi Nasr का व्यक्तिगत पोर्टफोलियो और रिज़्यूमे।",
+    "resumeTitle": "Erfan Davoodi Nasr | रिज़्यूमे",
+    "resumeDescription": "Erfan Davoodi Nasr का रिज़्यूमे।"
   },
   "nav": {
     "menu": "मेनू",
@@ -28,10 +30,18 @@
     "title": "कौशल",
     "subtitle": "मुख्य क्षमताएँ और टूल्स।"
   },
-  "projects": { "title": "प्रोजेक्ट्स" },
-  "education": { "title": "शिक्षा" },
-  "training": { "title": "प्रशिक्षण और वर्कशॉप" },
-  "language": { "title": "भाषा" },
+  "projects": {
+    "title": "प्रोजेक्ट्स"
+  },
+  "education": {
+    "title": "शिक्षा"
+  },
+  "training": {
+    "title": "प्रशिक्षण और वर्कशॉप"
+  },
+  "language": {
+    "title": "भाषा"
+  },
   "resume": {
     "title": "रिज़्यूमे",
     "subtitle": "PDF संस्करण देखें या डाउनलोड करें।",
@@ -41,6 +51,23 @@
     "loading": "प्रीव्यू लोड हो रहा है…",
     "load": "प्रीव्यू लोड करें",
     "fallback": "आपका ब्राउज़र एम्बेडेड PDF सपोर्ट नहीं करता। ऊपर दिए गए बटन का उपयोग करें।"
+  },
+  "notFound": {
+    "metaTitle": "पेज नहीं मिला | Erfan Davoodi Nasr",
+    "metaDescription": "आप जिस पेज को ढूँढ रहे हैं वह मौजूद नहीं है।",
+    "title": "पेज नहीं मिला",
+    "message": "क्षमा करें, अनुरोधित पेज नहीं मिला।",
+    "home": "होम जाएँ",
+    "back": "वापस",
+    "resume": "रिज़्यूमे देखें"
+  },
+  "offline": {
+    "metaTitle": "ऑफ़लाइन | Erfan Davoodi Nasr",
+    "metaDescription": "आप ऑफ़लाइन हैं। कनेक्शन जाँचें और फिर कोशिश करें।",
+    "title": "आप ऑफ़लाइन हैं",
+    "message": "कृपया अपना कनेक्शन जाँचें। आप कैश किए गए पेज देख सकते हैं।",
+    "retry": "फिर कोशिश करें",
+    "home": "होम जाएँ"
   },
   "footer": {
     "title": "संपर्क",
@@ -55,5 +82,7 @@
     "button": "ऐप इंस्टॉल करें",
     "dismiss": "बाद में"
   },
-  "langSwitcher": { "label": "भाषा" }
+  "langSwitcher": {
+    "label": "भाषा"
+  }
 }
