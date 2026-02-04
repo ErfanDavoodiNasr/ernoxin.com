@@ -14,6 +14,7 @@
     "training": "培训",
     "language": "语言"
   },
+  "skipLink": "跳到主要内容",
   "about": {
     "eyebrow": "简介",
     "locationLabel": "地点",
@@ -50,7 +51,8 @@
     "back": "返回首页",
     "loading": "正在加载预览…",
     "load": "加载预览",
-    "fallback": "您的浏览器不支持内嵌 PDF，请使用上方按钮。"
+    "fallback": "您的浏览器不支持内嵌 PDF，请使用上方按钮。",
+    "pdfLabel": "简历 PDF"
   },
   "notFound": {
     "metaTitle": "页面未找到 | Erfan Davoodi Nasr",
@@ -81,6 +83,11 @@
     "text": "安装此应用以便快速访问。",
     "button": "安装应用",
     "dismiss": "暂不"
+  },
+  "update": {
+    "available": "有可用更新。",
+    "button": "更新",
+    "updating": "正在更新..."
   },
   "langSwitcher": {
     "label": "语言"

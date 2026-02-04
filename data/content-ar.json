@@ -1,0 +1,131 @@
+{
+  "brand": "Erfan Davoodi Nasr",
+  "about": {
+    "name": "Erfan Davoodi Nasr",
+    "summary": "مطور يركز على الواجهة الخلفية بشغف للهندسة النظيفة والأنظمة الآمنة وتجارب الويب الحديثة.",
+    "location": "إيران، طهران",
+    "email": "davoodinasr.erfan@gmail.com",
+    "phone": "0911-490-5929",
+    "birth": "2005",
+    "marital": "أعزب",
+    "military": "معفى"
+  },
+  "skills": [
+    {
+      "title": "لغات البرمجة",
+      "items": ["Java (SE, EE)"]
+    },
+    {
+      "title": "Java SE",
+      "items": [
+        "OOP",
+        "Exceptions",
+        "Collections",
+        "Generics",
+        "IO",
+        "Threads",
+        "Stream API",
+        "Lambda Expressions",
+        "Functional Programming",
+        "Optional",
+        "JDBC",
+        "JUnit",
+        "Maven",
+        "HTTP Client"
+      ]
+    },
+    {
+      "title": "Java EE",
+      "items": [
+        "Servlet",
+        "Spring (Core, Boot, Data JPA, MVC, Security, AOP)",
+        "JSP",
+        "JSTL",
+        "Hibernate",
+        "JPA",
+        "Gson",
+        "ObjectMapper"
+      ]
+    },
+    {
+      "title": "قواعد البيانات",
+      "items": ["PostgreSQL", "Entity Relationship Diagrams", "Relational Databases"]
+    },
+    {
+      "title": "تطوير الويب",
+      "items": ["HTML", "CSS", "JavaScript", "Bootstrap", "Fetch API"]
+    },
+    {
+      "title": "أنماط التصميم",
+      "items": [
+        "Repository",
+        "Factory Method",
+        "Abstract Factory",
+        "Builder",
+        "Decorator",
+        "Singleton",
+        "Strategy"
+      ]
+    },
+    {
+      "title": "مهارات أخرى",
+      "items": ["Docker", "Hibernate Validator"]
+    }
+  ],
+  "projects": [
+    {
+      "title": "تطبيق ويب للاختبارات عبر الإنترنت",
+      "description": "نظام لإنشاء وإدارة الاختبارات عبر الإنترنت مع ميزات أمان.",
+      "tools": ["Java", "Spring Boot"],
+      "github": "https://github.com/ErfanDavoodiNasr/quiz"
+    }
+  ],
+  "education": [
+    {
+      "school": "جامعة آزاد الإسلامية كرَج",
+      "degree": "بكالوريوس علوم الحاسوب",
+      "period": "2023 - حتى الآن"
+    }
+  ],
+  "training": [
+    {
+      "title": "مكتب شريف — معسكر برمجة في Java وSpring",
+      "details": "أكثر من 400 ساعة",
+      "period": "2024 – حتى الآن"
+    },
+    {
+      "title": "CS50: Python Programming",
+      "details": "دورة من هارفارد حول أساسيات Python.",
+      "period": "2023",
+      "certificate": {
+        "label": "عرض الشهادة",
+        "url": "https://certificates.cs50.io/560e261f-2bce-40a0-a7bf-88a9acdc6ea1.pdf?size=letter"
+      }
+    },
+    {
+      "title": "CS50: C Programming",
+      "details": "دورة من هارفارد حول الخوارزميات ولغة C.",
+      "period": "2023",
+      "certificate": {
+        "label": "عرض الشهادة",
+        "url": "https://certificates.cs50.io/5fb29b5e-086f-445c-928f-98ec0310d7fa.pdf?size=letter"
+      }
+    }
+  ],
+  "language": [
+    {
+      "name": "الإنجليزية",
+      "level": "المستوى B1"
+    }
+  ],
+  "socials": [
+    { "id": "github", "label": "GitHub", "url": "https://github.com/ErfanDavoodiNasr" },
+    { "id": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/in/erfandavoodinasr/" },
+    { "id": "telegram", "label": "Telegram", "url": "https://t.me/davoodinasr" }
+  ],
+  "footer": {
+    "email": "davoodinasr.erfan@gmail.com",
+    "phone": "0911 490 5929",
+    "location": "إيران، طهران"
+  }
+}

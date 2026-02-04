@@ -1,0 +1,131 @@
+{
+  "brand": "Erfan Davoodi Nasr",
+  "about": {
+    "name": "Erfan Davoodi Nasr",
+    "summary": "Développeur orienté back-end avec une passion pour l’architecture propre, les systèmes sécurisés et les expériences web modernes.",
+    "location": "Iran, Téhéran",
+    "email": "davoodinasr.erfan@gmail.com",
+    "phone": "0911-490-5929",
+    "birth": "2005",
+    "marital": "Célibataire",
+    "military": "Exempté"
+  },
+  "skills": [
+    {
+      "title": "Langages de programmation",
+      "items": ["Java (SE, EE)"]
+    },
+    {
+      "title": "Java SE",
+      "items": [
+        "OOP",
+        "Exceptions",
+        "Collections",
+        "Generics",
+        "IO",
+        "Threads",
+        "Stream API",
+        "Lambda Expressions",
+        "Functional Programming",
+        "Optional",
+        "JDBC",
+        "JUnit",
+        "Maven",
+        "HTTP Client"
+      ]
+    },
+    {
+      "title": "Java EE",
+      "items": [
+        "Servlet",
+        "Spring (Core, Boot, Data JPA, MVC, Security, AOP)",
+        "JSP",
+        "JSTL",
+        "Hibernate",
+        "JPA",
+        "Gson",
+        "ObjectMapper"
+      ]
+    },
+    {
+      "title": "Base de données",
+      "items": ["PostgreSQL", "Entity Relationship Diagrams", "Relational Databases"]
+    },
+    {
+      "title": "Développement web",
+      "items": ["HTML", "CSS", "JavaScript", "Bootstrap", "Fetch API"]
+    },
+    {
+      "title": "Patrons de conception",
+      "items": [
+        "Repository",
+        "Factory Method",
+        "Abstract Factory",
+        "Builder",
+        "Decorator",
+        "Singleton",
+        "Strategy"
+      ]
+    },
+    {
+      "title": "Autres compétences",
+      "items": ["Docker", "Hibernate Validator"]
+    }
+  ],
+  "projects": [
+    {
+      "title": "Application web de quiz en ligne",
+      "description": "Un système pour créer et gérer des examens en ligne avec des fonctionnalités de sécurité.",
+      "tools": ["Java", "Spring Boot"],
+      "github": "https://github.com/ErfanDavoodiNasr/quiz"
+    }
+  ],
+  "education": [
+    {
+      "school": "Université islamique Azad de Karaj",
+      "degree": "Licence en informatique",
+      "period": "2023 - Présent"
+    }
+  ],
+  "training": [
+    {
+      "title": "Maktab Sharif — Bootcamp de codage en Java et Spring",
+      "details": "400+ heures",
+      "period": "2024 – Présent"
+    },
+    {
+      "title": "CS50: Python Programming",
+      "details": "Cours de Harvard sur les bases de Python.",
+      "period": "2023",
+      "certificate": {
+        "label": "Voir le certificat",
+        "url": "https://certificates.cs50.io/560e261f-2bce-40a0-a7bf-88a9acdc6ea1.pdf?size=letter"
+      }
+    },
+    {
+      "title": "CS50: C Programming",
+      "details": "Cours de Harvard sur les algorithmes et le langage C.",
+      "period": "2023",
+      "certificate": {
+        "label": "Voir le certificat",
+        "url": "https://certificates.cs50.io/5fb29b5e-086f-445c-928f-98ec0310d7fa.pdf?size=letter"
+      }
+    }
+  ],
+  "language": [
+    {
+      "name": "Anglais",
+      "level": "Niveau B1"
+    }
+  ],
+  "socials": [
+    { "id": "github", "label": "GitHub", "url": "https://github.com/ErfanDavoodiNasr" },
+    { "id": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/in/erfandavoodinasr/" },
+    { "id": "telegram", "label": "Telegram", "url": "https://t.me/davoodinasr" }
+  ],
+  "footer": {
+    "email": "davoodinasr.erfan@gmail.com",
+    "phone": "0911 490 5929",
+    "location": "Iran, Téhéran"
+  }
+}

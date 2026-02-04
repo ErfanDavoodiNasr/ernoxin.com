@@ -1,0 +1,131 @@
+{
+  "brand": "Erfan Davoodi Nasr",
+  "about": {
+    "name": "Erfan Davoodi Nasr",
+    "summary": "بیک اینڈ پر مرکوز ڈویلپر جسے صاف آرکیٹیکچر، محفوظ نظاموں اور جدید ویب تجربات کا شوق ہے۔",
+    "location": "ایران، تہران",
+    "email": "davoodinasr.erfan@gmail.com",
+    "phone": "0911-490-5929",
+    "birth": "2005",
+    "marital": "غیر شادی شدہ",
+    "military": "معاف"
+  },
+  "skills": [
+    {
+      "title": "پروگرامنگ زبانیں",
+      "items": ["Java (SE, EE)"]
+    },
+    {
+      "title": "Java SE",
+      "items": [
+        "OOP",
+        "Exceptions",
+        "Collections",
+        "Generics",
+        "IO",
+        "Threads",
+        "Stream API",
+        "Lambda Expressions",
+        "Functional Programming",
+        "Optional",
+        "JDBC",
+        "JUnit",
+        "Maven",
+        "HTTP Client"
+      ]
+    },
+    {
+      "title": "Java EE",
+      "items": [
+        "Servlet",
+        "Spring (Core, Boot, Data JPA, MVC, Security, AOP)",
+        "JSP",
+        "JSTL",
+        "Hibernate",
+        "JPA",
+        "Gson",
+        "ObjectMapper"
+      ]
+    },
+    {
+      "title": "ڈیٹابیس",
+      "items": ["PostgreSQL", "Entity Relationship Diagrams", "Relational Databases"]
+    },
+    {
+      "title": "ویب ڈویلپمنٹ",
+      "items": ["HTML", "CSS", "JavaScript", "Bootstrap", "Fetch API"]
+    },
+    {
+      "title": "ڈیزائن پیٹرنز",
+      "items": [
+        "Repository",
+        "Factory Method",
+        "Abstract Factory",
+        "Builder",
+        "Decorator",
+        "Singleton",
+        "Strategy"
+      ]
+    },
+    {
+      "title": "دیگر مہارتیں",
+      "items": ["Docker", "Hibernate Validator"]
+    }
+  ],
+  "projects": [
+    {
+      "title": "آن لائن کوئز ویب ایپلیکیشن",
+      "description": "آن لائن امتحانات بنانے اور مینیج کرنے کا نظام جس میں سکیورٹی خصوصیات شامل ہیں۔",
+      "tools": ["Java", "Spring Boot"],
+      "github": "https://github.com/ErfanDavoodiNasr/quiz"
+    }
+  ],
+  "education": [
+    {
+      "school": "اسلامک آزاد یونیورسٹی کرج",
+      "degree": "بی ایس کمپیوٹر سائنس",
+      "period": "2023 - تا حال"
+    }
+  ],
+  "training": [
+    {
+      "title": "مکتب شریف — Java اور Spring پر کوڈنگ بوٹ کیمپ",
+      "details": "400+ گھنٹے",
+      "period": "2024 – تا حال"
+    },
+    {
+      "title": "CS50: Python Programming",
+      "details": "ہارورڈ کا Python بنیادوں پر کورس۔",
+      "period": "2023",
+      "certificate": {
+        "label": "سرٹیفکیٹ دیکھیں",
+        "url": "https://certificates.cs50.io/560e261f-2bce-40a0-a7bf-88a9acdc6ea1.pdf?size=letter"
+      }
+    },
+    {
+      "title": "CS50: C Programming",
+      "details": "ہارورڈ کا الگورتھمز اور C زبان پر کورس۔",
+      "period": "2023",
+      "certificate": {
+        "label": "سرٹیفکیٹ دیکھیں",
+        "url": "https://certificates.cs50.io/5fb29b5e-086f-445c-928f-98ec0310d7fa.pdf?size=letter"
+      }
+    }
+  ],
+  "language": [
+    {
+      "name": "انگریزی",
+      "level": "سطح B1"
+    }
+  ],
+  "socials": [
+    { "id": "github", "label": "GitHub", "url": "https://github.com/ErfanDavoodiNasr" },
+    { "id": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/in/erfandavoodinasr/" },
+    { "id": "telegram", "label": "Telegram", "url": "https://t.me/davoodinasr" }
+  ],
+  "footer": {
+    "email": "davoodinasr.erfan@gmail.com",
+    "phone": "0911 490 5929",
+    "location": "ایران، تہران"
+  }
+}

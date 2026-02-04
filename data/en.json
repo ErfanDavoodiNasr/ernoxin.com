@@ -14,6 +14,7 @@
     "training": "Training",
     "language": "Language"
   },
+  "skipLink": "Skip to content",
   "about": {
     "eyebrow": "Profile",
     "locationLabel": "Location",
@@ -50,7 +51,8 @@
     "back": "Back to Home",
     "loading": "Loading resume preview…",
     "load": "Load preview",
-    "fallback": "Your browser does not support embedded PDFs. Please use the buttons above."
+    "fallback": "Your browser does not support embedded PDFs. Please use the buttons above.",
+    "pdfLabel": "Resume PDF"
   },
   "notFound": {
     "metaTitle": "Page not found | Erfan Davoodi Nasr",
@@ -81,6 +83,11 @@
     "text": "Install this app for quick access.",
     "button": "Install App",
     "dismiss": "Not now"
+  },
+  "update": {
+    "available": "An update is available.",
+    "button": "Update",
+    "updating": "Updating..."
   },
   "langSwitcher": {
     "label": "Language"

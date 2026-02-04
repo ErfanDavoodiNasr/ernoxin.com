@@ -14,6 +14,7 @@
     "training": "Cursos",
     "language": "Idioma"
   },
+  "skipLink": "Pular para o conteúdo",
   "about": {
     "eyebrow": "Perfil",
     "locationLabel": "Localização",
@@ -50,7 +51,8 @@
     "back": "Voltar ao início",
     "loading": "Carregando prévia…",
     "load": "Carregar prévia",
-    "fallback": "Seu navegador não suporta PDF incorporado. Use os botões acima."
+    "fallback": "Seu navegador não suporta PDF incorporado. Use os botões acima.",
+    "pdfLabel": "PDF do currículo"
   },
   "notFound": {
     "metaTitle": "Página não encontrada | Erfan Davoodi Nasr",
@@ -81,6 +83,11 @@
     "text": "Instale este app para acesso rápido.",
     "button": "Instalar app",
     "dismiss": "Mais tarde"
+  },
+  "update": {
+    "available": "Uma atualização está disponível.",
+    "button": "Atualizar",
+    "updating": "Atualizando..."
   },
   "langSwitcher": {
     "label": "Idioma"

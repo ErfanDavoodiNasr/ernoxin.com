@@ -14,6 +14,7 @@
     "training": "Ateliers",
     "language": "Langue"
   },
+  "skipLink": "Aller au contenu",
   "about": {
     "eyebrow": "Profil",
     "locationLabel": "Localisation",
@@ -50,7 +51,8 @@
     "back": "Retour à l'accueil",
     "loading": "Chargement de l'aperçu…",
     "load": "Charger l'aperçu",
-    "fallback": "Votre navigateur ne prend pas en charge les PDF intégrés. Utilisez les boutons ci-dessus."
+    "fallback": "Votre navigateur ne prend pas en charge les PDF intégrés. Utilisez les boutons ci-dessus.",
+    "pdfLabel": "PDF du CV"
   },
   "notFound": {
     "metaTitle": "Page introuvable | Erfan Davoodi Nasr",
@@ -81,6 +83,11 @@
     "text": "Installez cette application pour un accès rapide.",
     "button": "Installer l'application",
     "dismiss": "Plus tard"
+  },
+  "update": {
+    "available": "Une mise à jour est disponible.",
+    "button": "Mettre à jour",
+    "updating": "Mise à jour..."
   },
   "langSwitcher": {
     "label": "Langue"

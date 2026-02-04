@@ -57,7 +57,7 @@
     <script src="js/main.js" defer></script>
   </head>
   <body data-page="offline">
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main" data-i18n="skipLink">Skip to content</a>
 
     <header class="site-header" id="top">
       <div class="container header-inner">
@@ -89,8 +89,8 @@
       </div>
     </header>
     <div class="update-toast" data-update-toast hidden role="status" aria-live="polite">
-      <span>An update is available.</span>
-      <button class="btn primary" type="button" data-update-btn>Update</button>
+      <span data-update-label data-i18n="update.available">An update is available.</span>
+      <button class="btn primary" type="button" data-update-btn data-i18n="update.button">Update</button>
     </div>
 
     <main id="main" class="page-center">

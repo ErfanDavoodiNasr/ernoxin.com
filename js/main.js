@@ -213,6 +213,12 @@ const applyTranslations = (ui) => {
   });
 };
 
+const getUiString = (key) => {
+  const value = resolveKey(currentUi, key);
+  if (value) return value;
+  return baseUi ? resolveKey(baseUi, key) : "";
+};
+
 const applyContent = (content) => {
   document.querySelectorAll("[data-content]").forEach((node) => {
     const key = node.getAttribute("data-content");
@@ -351,6 +357,7 @@ const buildLanguageMenu = (lang) => {
   const menu = document.querySelector("[data-lang-menu]");
   if (!menu) return;
   menu.classList.remove("is-open");
+  menu.hidden = true;
   menu.innerHTML = LANGS.map(
     (item) => `
     <button type="button" class="lang-option" data-lang-option="${item.code}">
@@ -380,6 +387,7 @@ const closeLangMenu = () => {
   const toggle = document.querySelector("[data-lang-toggle]");
   if (!menu || !toggle) return;
   menu.classList.remove("is-open");
+  menu.hidden = true;
   toggle.setAttribute("aria-expanded", "false");
 };
 
@@ -388,6 +396,7 @@ const toggleLangMenu = () => {
   const toggle = document.querySelector("[data-lang-toggle]");
   if (!menu || !toggle) return;
   const isOpen = menu.classList.toggle("is-open");
+  menu.hidden = !isOpen;
   toggle.setAttribute("aria-expanded", String(isOpen));
 };
 
@@ -406,10 +415,13 @@ const loadLanguage = async (lang) => {
   setMeta(ui);
   applyTranslations(ui);
   updateLangSwitcherLabel(ui);
-
-  const contentLang = lang === "fa" ? "fa" : "en";
   try {
-    const content = await fetchJson(`data/content-${contentLang}.json`);
+    let content = null;
+    try {
+      content = await fetchJson(`data/content-${lang}.json`);
+    } catch (error) {
+      content = await fetchJson("data/content-en.json");
+    }
     currentContent = content;
     applyContent(content);
     renderSkills(content);
@@ -434,13 +446,19 @@ const setLanguage = async (lang) => {
 const showUpdateToast = (registration) => {
   const toast = document.querySelector("[data-update-toast]");
   const button = document.querySelector("[data-update-btn]");
+  const label = toast ? toast.querySelector("[data-update-label]") : null;
   if (!toast || !button || !registration || !registration.waiting) return;
+  const availableText = getUiString("update.available");
+  if (label && availableText) label.textContent = availableText;
+  const buttonText = getUiString("update.button");
+  if (buttonText) button.textContent = buttonText;
   toast.hidden = false;
   button.addEventListener(
     "click",
     () => {
       button.disabled = true;
-      button.textContent = "Updating...";
+      const updatingText = getUiString("update.updating") || "Updating...";
+      button.textContent = updatingText;
       registration.waiting.postMessage({ type: "SKIP_WAITING" });
     },
     { once: true }
@@ -512,7 +530,8 @@ const initPdfLazyLoad = () => {
     object.setAttribute("type", "application/pdf");
     object.setAttribute("width", "100%");
     object.setAttribute("height", "820");
-    object.setAttribute("aria-label", "Resume PDF");
+    const pdfLabel = getUiString("resume.pdfLabel");
+    object.setAttribute("aria-label", pdfLabel || "Resume PDF");
     object.innerHTML = `
       <div class="resume-fallback">
         <p data-i18n="resume.fallback">Your browser does not support embedded PDFs. Please use the buttons above.</p>
@@ -522,9 +541,7 @@ const initPdfLazyLoad = () => {
     `;
     container.innerHTML = "";
     container.appendChild(object);
-    if (currentContent) {
-      applyTranslations(currentContent);
-    }
+    if (currentUi) applyTranslations(currentUi);
   };
 
   loadBtn.addEventListener("click", loadPdf);
