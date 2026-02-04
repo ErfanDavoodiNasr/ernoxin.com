@@ -439,6 +439,8 @@ const showUpdateToast = (registration) => {
   button.addEventListener(
     "click",
     () => {
+      button.disabled = true;
+      button.textContent = "Updating...";
       registration.waiting.postMessage({ type: "SKIP_WAITING" });
     },
     { once: true }

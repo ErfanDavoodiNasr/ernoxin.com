@@ -36,5 +36,8 @@
 # Disable directory listing
 Options -Indexes
 
+# Ensure index file is served
+DirectoryIndex index.html
+
 # Custom 404 page
 ErrorDocument 404 /404.html

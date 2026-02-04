@@ -169,14 +169,16 @@ h3 {
 
 .nav-toggle {
   display: inline-flex;
-  background: transparent;
-  border: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
   cursor: pointer;
   padding: 0.5rem;
   min-width: 44px;
   min-height: 44px;
   align-items: center;
   justify-content: center;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .nav-toggle-bar {
@@ -185,24 +187,28 @@ h3 {
   height: 2px;
   background: var(--primary);
   margin: 4px 0;
+  transition: transform 0.25s ease, opacity 0.2s ease;
 }
 
 .nav-list {
   position: absolute;
-  top: calc(100% + 0.5rem);
-  inset-inline-end: 0;
+  top: calc(100% + 0.35rem);
+  inset-inline: 0;
+  margin-inline: auto;
+  width: min(100vw - 2rem, 520px);
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 1rem;
+  padding: 0.9rem 1rem;
   display: none;
   flex-direction: column;
-  gap: 0.9rem;
-  min-width: min(85vw, 260px);
+  gap: 0.6rem;
   box-shadow: var(--shadow);
   list-style: none;
   margin: 0;
   z-index: 120;
+  max-height: calc(100vh - 6rem);
+  overflow-y: auto;
 }
 
 .nav-list.is-open {
@@ -215,11 +221,24 @@ h3 {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
+  padding: 0.35rem 0.25rem;
 }
 
 .nav-lang {
   display: flex;
   position: relative;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
 }
 
 .lang-toggle {
@@ -655,6 +674,11 @@ h3 {
 }
 
 /* ====== Utilities ====== */
+.update-toast[hidden],
+.install-banner[hidden],
+[hidden] {
+  display: none !important;
+}
 .sr-only {
   position: absolute;
   width: 1px;
@@ -718,6 +742,9 @@ h3 {
     gap: 1.5rem;
     padding: 0;
     min-width: auto;
+    width: auto;
+    max-height: none;
+    overflow: visible;
     background: transparent;
     border: 0;
     box-shadow: none;
