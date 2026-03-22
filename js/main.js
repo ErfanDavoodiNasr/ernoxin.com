@@ -348,9 +348,11 @@ const renderSocialLinks = (content) => {
 
 const updateLangLabel = (lang) => {
   const current = getLangMeta(lang);
+  const flagNode = document.querySelector("[data-lang-flag]");
   document.querySelectorAll("[data-lang-current]").forEach((node) => {
-    node.textContent = `${current.name} ${current.flag}`;
+    node.textContent = current.name;
   });
+  if (flagNode) flagNode.textContent = current.flag;
 };
 
 const buildLanguageMenu = (lang) => {
@@ -359,12 +361,18 @@ const buildLanguageMenu = (lang) => {
   menu.classList.remove("is-open");
   menu.hidden = true;
   menu.innerHTML = LANGS.map(
-    (item) => `
-    <button type="button" class="lang-option" data-lang-option="${item.code}">
-      <span class="lang-option-name">${item.name}</span>
-      <span class="lang-option-flag" aria-hidden="true">${item.flag}</span>
+    (item) => {
+      return `
+    <button type="button" class="lang-option${item.code === lang ? " is-active" : ""}" data-lang-option="${item.code}" aria-current="${item.code === lang ? "true" : "false"}">
+      <span class="lang-option-main">
+        <span class="lang-option-name">${item.name}</span>
+      </span>
+      <span class="lang-option-meta" aria-hidden="true">
+        <span class="lang-option-flag">${item.flag}</span>
+      </span>
     </button>
-  `
+  `;
+    }
   ).join("");
   menu.querySelectorAll("[data-lang-option]").forEach((btn) => {
     btn.addEventListener("click", async () => {
@@ -382,20 +390,33 @@ const updateLangSwitcherLabel = (ui) => {
   if (label) toggle.setAttribute("aria-label", label);
 };
 
+const getLangToggle = () => document.querySelector("[data-lang-toggle]");
+const getLangMenu = () => document.querySelector("[data-lang-menu]");
+
 const closeLangMenu = () => {
-  const menu = document.querySelector("[data-lang-menu]");
-  const toggle = document.querySelector("[data-lang-toggle]");
+  const menu = getLangMenu();
+  const toggle = getLangToggle();
   if (!menu || !toggle) return;
+  const navLang = menu.closest(".nav-lang");
+  if (navLang) navLang.classList.remove("is-open");
   menu.classList.remove("is-open");
   menu.hidden = true;
   toggle.setAttribute("aria-expanded", "false");
 };
 
 const toggleLangMenu = () => {
-  const menu = document.querySelector("[data-lang-menu]");
-  const toggle = document.querySelector("[data-lang-toggle]");
+  const menu = getLangMenu();
+  const toggle = getLangToggle();
   if (!menu || !toggle) return;
+  const navMenu = document.querySelector("[data-nav-menu]");
+  const navToggle = document.querySelector("[data-nav-toggle]");
+  if (navMenu && navToggle) {
+    navMenu.classList.remove("is-open");
+    navToggle.setAttribute("aria-expanded", "false");
+  }
+  const navLang = menu.closest(".nav-lang");
   const isOpen = menu.classList.toggle("is-open");
+  if (navLang) navLang.classList.toggle("is-open", isOpen);
   menu.hidden = !isOpen;
   toggle.setAttribute("aria-expanded", String(isOpen));
 };
@@ -573,6 +594,7 @@ const initNav = () => {
   };
 
   toggle.addEventListener("click", () => {
+    closeLangMenu();
     const isOpen = menu.classList.toggle("is-open");
     toggle.setAttribute("aria-expanded", String(isOpen));
   });
@@ -597,7 +619,7 @@ const initLangToggle = () => {
   if (!toggle) return;
   toggle.addEventListener("click", () => toggleLangMenu());
   document.addEventListener("click", (event) => {
-    const menu = document.querySelector("[data-lang-menu]");
+    const menu = getLangMenu();
     if (!menu || menu.hidden) return;
     if (menu.contains(event.target) || toggle.contains(event.target)) return;
     closeLangMenu();

@@ -64,10 +64,17 @@
         <a class="brand" href="index.html" data-content="brand">Erfan Davoodi Nasr</a>
 
         <nav class="site-nav" aria-label="Primary">
+          <div class="nav-lang">
+            <button class="lang-toggle" type="button" data-lang-toggle aria-expanded="false" aria-controls="lang-menu">
+              <span class="lang-label" data-lang-current>English</span>
+              <span class="lang-toggle-badge" data-lang-flag aria-hidden="true">🇬🇧</span>
+            </button>
+            <div class="lang-menu" id="lang-menu" data-lang-menu hidden></div>
+          </div>
           <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-menu" data-nav-toggle>
-            <span class="nav-toggle-bar"></span>
-            <span class="nav-toggle-bar"></span>
-            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-icon" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </span>
             <span class="sr-only" data-i18n="nav.menu">Menu</span>
           </button>
 
@@ -78,12 +85,6 @@
             <li><a href="index.html#education" data-i18n="nav.education">Education</a></li>
             <li><a href="index.html#training" data-i18n="nav.training">Training</a></li>
             <li><a href="index.html#language" data-i18n="nav.language">Language</a></li>
-            <li class="nav-lang">
-              <button class="lang-toggle" type="button" data-lang-toggle aria-expanded="false" aria-controls="lang-menu">
-                <span class="lang-label" data-lang-current>English</span>
-              </button>
-              <div class="lang-menu" id="lang-menu" data-lang-menu hidden></div>
-            </li>
           </ul>
         </nav>
       </div>
